@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>morions vol.1｜プログラムノート｜杜音株式会社</title>
+<meta name="description" content="2026年9月20日(日)16:00 カワイ仙台4F コンサートサロン「ヴェルデ」。杜音株式会社 設立記念コンサートシリーズ morions vol.1 ─ シューベルト ピアノ五重奏曲 D667「鱒」他。公式プログラムノート。">
+<link rel="canonical" href="https://morioninc.github.io/morion-presents/morions-vol1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="杜音株式会社">
+<meta property="og:title" content="morions vol.1｜プログラムノート">
+<meta property="og:description" content="2026.9.20 SUN 16:00 カワイ仙台4F コンサートサロン「ヴェルデ」／シューベルト ピアノ五重奏曲 D667「鱒」他">
+<meta property="og:url" content="https://morioninc.github.io/morion-presents/morions-vol1/">
+<meta property="og:image" content="https://morioninc.github.io/morion-presents/morions-vol1/images/flyer.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --paper2:#f7f5f2;
+  --paper3:#f0ece7;
+  --ink:#14181a;
+  --ink2:#3f474a;
+  --teal:#003740;
+  --teal2:#2c5960;
+  --mut:#9aa0a2;
+  --line:rgba(20,24,26,.10);
+  --line2:rgba(20,24,26,.05);
+  --red:#e6191c;
+  --gold:#c2a062;
+  --gold-l:#d4b572;
+  --disp:"Anton",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,monospace;
+  --jp:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --pad:clamp(20px,5vw,40px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+body{background:var(--paper);color:var(--ink);font-family:var(--jp);font-weight:300;
+  line-height:2;letter-spacing:.02em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(230,25,28,.14)}
+
+/* ---------- utility ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+.narrow{max-width:720px}
+.mono{font-family:var(--mono);font-weight:400;letter-spacing:.24em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- progress + nav ---------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;background:var(--red)}
+header{position:fixed;top:0;left:0;right:0;z-index:70;height:62px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 var(--pad);
+  background:rgba(255,255,255,0);transition:background .35s,border-color .35s,box-shadow .35s;
+  border-bottom:1px solid transparent}
+header.solid{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:var(--line)}
+header .hl{display:flex;align-items:center;gap:12px}
+header .hl img{width:104px;height:auto;opacity:.95}
+header .hl span{font-family:var(--mono);font-size:.6rem;letter-spacing:.3em;color:var(--mut);
+  border-left:1px solid var(--line);padding-left:12px;line-height:1.1}
+nav.dots{display:flex;gap:7px;align-items:center}
+nav.dots a{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:0;color:var(--mut);transition:.3s}
+nav.dots a:hover{color:var(--ink);background:var(--paper3)}
+nav.dots a.on{background:var(--red);color:#fff}
+@media(max-width:640px){nav.dots a{width:21px;height:21px;font-size:.52rem}nav.dots{gap:3px}
+  header .hl span{display:none}header .hl img{width:74px}header{padding:0 14px}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:84px 0 32px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+  width:min(1200px,150vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,55,64,.045),transparent 62%);pointer-events:none}
+.h-kick{font-family:var(--mono);font-size:clamp(.58rem,2.2vw,.7rem);letter-spacing:.44em;
+  color:var(--teal2);text-align:center;margin-bottom:14px;padding-left:.44em}
+.h-logo{width:min(560px,78vw);margin:0 auto 6px;
+  animation:fadeUp 1.1s .1s cubic-bezier(.2,.7,.3,1) both}
+.h-sub{text-align:center;font-family:var(--mono);font-weight:400;
+  font-size:clamp(.5rem,1.95vw,.78rem);letter-spacing:.18em;color:var(--teal);
+  margin-top:10px;line-height:1.9;padding:0 16px;
+  animation:fadeUp 1.1s .25s cubic-bezier(.2,.7,.3,1) both}
+.h-sub b{color:var(--gold);font-weight:400}
+.h-still{width:min(980px,100%);margin:clamp(2px,1.4vw,14px) auto 0;padding:0 var(--pad);
+  animation:fadeUp 1.3s .35s cubic-bezier(.2,.7,.3,1) both}
+.h-still img{max-height:min(40svh,400px);width:auto;margin:0 auto}
+.h-date{text-align:center;margin-top:clamp(4px,1.5vw,14px);
+  animation:fadeUp 1.1s .5s cubic-bezier(.2,.7,.3,1) both}
+.h-date .d{font-family:var(--disp);font-size:clamp(2rem,8.6vw,4.4rem);line-height:.98;
+  letter-spacing:.005em;color:var(--ink)}
+.h-date .d i{font-style:normal;color:var(--red)}
+.h-date .v{margin-top:12px;font-size:clamp(.74rem,2.7vw,.9rem);letter-spacing:.1em;color:var(--ink2);font-weight:400}
+.h-date .v b{font-weight:500}
+.h-tick{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:12px;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--mut)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- section ---------- */
+section{padding:clamp(68px,11vw,124px) 0;position:relative}
+.alt{background:var(--paper2)}
+.s-head{margin-bottom:clamp(30px,5.5vw,54px)}
+.s-no{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.4em;color:var(--teal2);margin-bottom:16px}
+.s-no::after{content:"";flex:1;height:1px;background:var(--line)}
+.s-t{font-family:var(--disp);font-size:clamp(1.85rem,6.6vw,3.3rem);line-height:1.04;letter-spacing:.01em}
+.s-t em{font-style:normal;color:var(--red)}
+.s-j{margin-top:12px;font-size:clamp(.8rem,2.7vw,.92rem);letter-spacing:.14em;color:var(--ink2);font-weight:400}
+.lead{font-size:clamp(.92rem,2.85vw,1rem);line-height:2.25;color:var(--ink2);max-width:40em}
+.lead+.lead{margin-top:1.4em}
+
+/* ---------- program list ---------- */
+.plist{display:grid;gap:clamp(10px,1.8vw,14px)}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,3vw,26px);align-items:center;
+  padding:clamp(18px,3.4vw,26px) clamp(16px,3vw,26px);
+  border:1px solid var(--line);border-radius:18px;background:#fff;
+  transition:.4s cubic-bezier(.2,.7,.3,1)}
+.prow:hover{border-color:rgba(0,55,64,.26);transform:translateY(-3px);
+  box-shadow:0 18px 40px -26px rgba(0,55,64,.4)}
+.prow .n{font-family:var(--disp);font-size:clamp(1.5rem,5vw,2.2rem);line-height:1;color:var(--paper3);
+  transition:.4s;min-width:1.6em}
+.prow:hover .n{color:var(--red)}
+.prow .c{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;color:var(--teal2);margin-bottom:7px}
+.prow .t{display:block;font-size:clamp(.95rem,3.2vw,1.12rem);font-weight:500;line-height:1.6;letter-spacing:.03em}
+.prow .t small{display:block;font-weight:300;font-size:.78em;color:var(--ink2);margin-top:4px;letter-spacing:.06em}
+.prow .m{display:flex;gap:-6px}
+.prow .go{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--mut);white-space:nowrap}
+@media(max-width:640px){.prow{grid-template-columns:auto 1fr;}.prow .m{grid-column:1/-1;justify-content:flex-start}.prow .go{display:none}}
+
+.stack{display:flex;align-items:center}
+.stack img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;
+  margin-left:-9px;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.stack img:first-child{margin-left:0}
+
+
+/* break row */
+.brow{display:flex;align-items:center;gap:16px;padding:6px 8px;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.34em;color:var(--mut)}
+.brow::before,.brow::after{content:"";flex:1;height:1px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 10px)}
+
+/* ---------- piece section ---------- */
+.piece{border-top:1px solid var(--line)}
+.piece:first-of-type{border-top:none}
+.p-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3.6vw,34px);align-items:start;
+  margin-bottom:clamp(26px,4.6vw,40px)}
+.p-n{font-family:var(--disp);font-size:clamp(2.6rem,11vw,5.2rem);line-height:.82;color:rgba(20,24,26,.13);
+  letter-spacing:-.01em}
+.p-cmp{font-family:var(--mono);font-size:clamp(.6rem,2.3vw,.72rem);letter-spacing:.26em;color:var(--teal2)}
+.p-cmp i{font-style:normal;color:var(--mut);letter-spacing:.14em}
+.p-ttl{font-size:clamp(1.25rem,4.9vw,2.05rem);font-weight:500;line-height:1.45;letter-spacing:.03em;margin-top:10px}
+.p-ttl em{font-style:normal;color:var(--red)}
+.p-sub{font-family:var(--mono);font-size:clamp(.56rem,2.1vw,.68rem);letter-spacing:.16em;
+  color:var(--mut);margin-top:8px;line-height:1.8}
+
+/* fact chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 14px;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--ink2);background:#fff}
+.chip b{color:var(--teal);font-weight:500}
+.chip.hot{border-color:rgba(230,25,28,.3);color:var(--red)}
+
+/* performer line */
+.pfline{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;align-items:center}
+.pf{display:flex;align-items:center;gap:9px}
+.pf img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.pf span{line-height:1.35}
+.pf small{display:block;font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;color:var(--mut)}
+.pf b{font-weight:500;font-size:.88rem;letter-spacing:.06em}
+
+/* note body */
+.note{margin-top:clamp(26px,4.6vw,40px);max-width:38em}
+.note p{font-size:clamp(.92rem,2.85vw,1rem);line-height:2.3;color:var(--ink2)}
+.note p+p{margin-top:1.5em}
+.note h4{font-size:1rem;font-weight:500;letter-spacing:.06em;margin:2em 0 .8em;color:var(--ink)}
+.pull{margin:clamp(26px,4.6vw,40px) 0;padding-left:clamp(16px,3vw,26px);
+  border-left:2px solid var(--red);font-size:clamp(1.02rem,3.6vw,1.34rem);font-weight:400;
+  line-height:1.85;letter-spacing:.04em;color:var(--ink)}
+.pull em{font-style:normal;color:var(--red)}
+.note p.pull{margin:clamp(26px,4.6vw,40px) 0;font-size:clamp(1.02rem,3.6vw,1.34rem);
+  line-height:1.85;letter-spacing:.04em;color:var(--ink);font-weight:400}
+
+/* ---------- performers ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:clamp(16px,3vw,26px)}
+.pc{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.6vw,30px);background:#fff;
+  transition:.45s cubic-bezier(.2,.7,.3,1)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 22px 50px -32px rgba(0,55,64,.45);border-color:rgba(0,55,64,.2)}
+.pc .av{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:18px;
+  box-shadow:0 0 0 1px var(--line),0 10px 26px -14px rgba(0,0,0,.4)}
+.pc .role{font-family:var(--mono);font-size:.56rem;letter-spacing:.28em;color:var(--teal2);margin-bottom:6px}
+.pc .nm{font-size:1.24rem;font-weight:500;letter-spacing:.1em;margin-bottom:14px}
+.pc .bio{font-size:.8rem;line-height:2.05;color:var(--ink2)}
+.pc .bio p+p{margin-top:.9em}
+.pc.guest{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,34px);align-items:start}
+.pc.guest .av{width:132px;height:132px;border-radius:20px;margin-bottom:0}
+@media(max-width:600px){.pc.guest{grid-template-columns:1fr}}
+.pnames{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pnames span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.8rem;letter-spacing:.06em}
+.pnames span small{font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;color:var(--mut);margin-right:7px}
+
+/* ---------- info ---------- */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(14px,2.6vw,22px)}
+.ic{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,28px);background:#fff}
+.ic h4{font-family:var(--mono);font-size:.58rem;letter-spacing:.28em;color:var(--teal2);margin-bottom:12px}
+.ic .big{font-family:var(--disp);font-size:clamp(1.3rem,4.4vw,1.9rem);line-height:1.15;margin-bottom:8px}
+.ic p{font-size:.84rem;line-height:1.95;color:var(--ink2)}
+.ic .s{font-size:.76rem;color:var(--mut);margin-top:8px;line-height:1.85}
+.notes{margin-top:clamp(20px,3.4vw,30px);border-radius:18px;background:var(--paper2);
+  padding:clamp(20px,3.4vw,28px)}
+.notes h4{font-family:var(--mono);font-size:.58rem;letter-spacing:.28em;color:var(--mut);margin-bottom:12px}
+.notes li{list-style:none;font-size:.82rem;color:var(--ink2);line-height:2;padding-left:1.1em;text-indent:-1.1em}
+.notes li::before{content:"※ ";color:var(--mut)}
+
+/* ---------- company / footer ---------- */
+.biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:22px}
+.bz{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;
+  position:relative;transition:.35s cubic-bezier(.2,.7,.3,1)}
+.bz b{display:block;font-size:.88rem;font-weight:500;letter-spacing:.08em}
+.bz small{font-size:.7rem;color:var(--mut);letter-spacing:.06em}
+a.bz::after{content:"↗";position:absolute;top:13px;right:14px;font-family:var(--mono);font-size:.7rem;
+  color:var(--mut);transition:.35s}
+a.bz:hover{border-color:rgba(230,25,28,.3);transform:translateY(-3px);
+  box-shadow:0 16px 36px -26px rgba(0,55,64,.5)}
+a.bz:hover b{color:var(--red)}
+a.bz:hover::after{color:var(--red);transform:translate(2px,-2px)}
+a.bz:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+footer{padding:clamp(48px,8vw,80px) 0 clamp(36px,6vw,56px);border-top:1px solid var(--line);text-align:center}
+footer img{width:150px;margin:0 auto 20px;opacity:.9}
+footer .f1{font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;color:var(--mut);line-height:2.2}
+footer .f2{font-size:.78rem;color:var(--ink2);margin-top:14px;letter-spacing:.06em;line-height:2}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header id="hdr">
+  <div class="hl">
+    <img src="images/morions.png" alt="morions">
+    <span>VOL.1<br>2026.9.20</span>
+  </div>
+  <nav class="dots" id="dots">
+    <a href="#program" data-s="program">P</a>
+    <a href="#m1" data-s="m1">01</a>
+    <a href="#m2" data-s="m2">02</a>
+    <a href="#m3" data-s="m3">03</a>
+    <a href="#m4" data-s="m4">04</a>
+    <a href="#m5" data-s="m5">05</a>
+    <a href="#cast" data-s="cast">C</a>
+    <a href="#info" data-s="info">i</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <p class="h-kick">杜音株式会社 設立記念 ─ Concert Series</p>
+  <img class="h-logo" src="images/morions.png" alt="morions vol.1">
+  <p class="h-sub">SCHUBERT <b>TROUT</b> QUINTET A MAJOR OP.POST.114 D667</p>
+  <div class="h-still"><img src="images/still.jpg" alt="ピアノと弦楽器のミニチュア" fetchpriority="high"></div>
+  <div class="h-date">
+    <p class="d">2026.<i>9.20</i> SUN 16:00</p>
+    <p class="v"><b>カワイ仙台 4F コンサートサロン「ヴェルデ」</b></p>
+    <div class="h-tick">
+      <span>OPEN 15:00</span><span>START 16:00</span><span>END 18:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROGRAM ================= -->
+<section id="program">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <p class="s-no">01 ── Program</p>
+      <h2 class="s-t">TODAY'S <em>PROGRAM</em></h2>
+      <p class="s-j">本日の曲目</p>
+    </div>
+
+    <div class="plist">
+      <a class="prow reveal" href="#m1">
+        <span class="n">01</span>
+        <span>
+          <span class="c">Astor Piazzolla</span>
+          <span class="t">ル・グラン・タンゴ<small>Le Grand Tango（1981）</small></span>
+        </span>
+        <span class="stack">
+          <img src="images/p-cello.jpg" alt="佐々木杜洋"><img src="images/p-piano.jpg" alt="中居瑞葉">
+        </span>
+      </a>
+
+      <a class="prow reveal" href="#m2">
+        <span class="n">02</span>
+        <span>
+          <span class="c">Johannes Brahms</span>
+          <span class="t">『6つの小品』より「間奏曲」Op.118-2<small>6 Klavierstücke, Intermezzo in A major（1893）</small></span>
+        </span>
+        <span class="stack"><img src="images/p-takebe.jpg" alt="武部歓多"></span>
+      </a>
+
+      <a class="prow reveal" href="#m3">
+        <span class="n">03</span>
+        <span>
+          <span class="c">Astor Piazzolla</span>
+          <span class="t">リベルタンゴ<small>Libertango（1974）</small></span>
+        </span>
+        <span class="stack"><img src="images/p-nakagawa.jpg" alt="中川耀太"></span>
+      </a>
+
+      <a class="prow reveal" href="#m4">
+        <span class="n">04</span>
+        <span>
+          <span class="c">Pyotr Ilyich Tchaikovsky</span>
+          <span class="t">『くるみ割り人形』Op.71a より「花のワルツ」<small>arr. Langer / ed. Sternberg ─ 連弾（1台4手）</small></span>
+        </span>
+        <span class="stack"><img src="images/p-takebe.jpg" alt="武部歓多"><img src="images/p-nakagawa.jpg" alt="中川耀太"></span>
+      </a>
+
+      <p class="brow reveal">Intermission</p>
+
+      <a class="prow reveal" href="#m5">
+        <span class="n">05</span>
+        <span>
+          <span class="c">Franz Schubert</span>
+          <span class="t">ピアノ五重奏曲 イ長調 D667「鱒」<small>Klavierquintett A-dur, Op.post.114 D667（1819）</small></span>
+        </span>
+        <span class="stack">
+          <img src="images/p-piano.jpg" alt="中居瑞葉"><img src="images/p-violin.jpg" alt="田代七菜美"><img src="images/p-viola.jpg" alt="藤田友喜"><img src="images/p-cello.jpg" alt="佐々木杜洋"><img src="images/p-bass.jpg" alt="小野寺悠斗">
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 ================= -->
+<section id="m1" class="piece alt">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <span class="p-n">01</span>
+      <span>
+        <span class="p-cmp">Astor Piazzolla <i>1921–1992</i></span>
+        <h3 class="p-ttl">ル・グラン・タンゴ</h3>
+        <p class="p-sub">Le Grand Tango for cello and piano</p>
+        <div class="chips">
+          <span class="chip">作曲 <b>1981</b></span>
+          <span class="chip">献呈 <b>M. Rostropovich</b></span>
+          <span class="chip">初演 <b>1990</b></span>
+        </div>
+        <div class="pfline">
+          <span class="pf"><img src="images/p-cello.jpg" alt=""><span><small>Violoncello</small><b>佐々木 杜洋</b></span></span>
+          <span class="pf"><img src="images/p-piano.jpg" alt=""><span><small>Piano</small><b>中居 瑞葉</b></span></span>
+        </div>
+      </span>
+    </div>
+    <div class="note reveal">
+      <p>「ル・グラン・タンゴ」は1981年の夏、ピアソラがウルグアイに持っていた別荘で書き上げられ、翌年パリで出版されました。スペイン語ではなくフランス語の題が付いているのは、そのためです。</p>
+      <p>献呈されたのは、20世紀を代表するチェリスト、ムスティスラフ・ロストロポーヴィチでした。ところが当時の彼は「アストル・ピアソラ」という名前すら知らず、届いた楽譜は書棚に置かれたまま9年が過ぎます。ようやく目を通したロストロポーヴィチはその才能に驚き、1990年、ニューオーリンズで初演しました。</p>
+      <p>曲は切れ目のない一つの楽章ですが、性格の違う三つの部分でできています。刻みの強い Tempo di tango、自由に歌う Libero e cantabile、そしておどけた Giocoso。約10分という長さは、3分前後で踊るための伝統的なタンゴをはるかに超えています。</p>
+      <p>ピアソラはタンゴの心臓部にある「3+3+2」のリズムを、さらに引き伸ばして不均等に並べ替えました。拍を数えようとするとすり抜けていきます。足で踊ることを拒み、耳で聴くことを求める音楽です。</p>
+      <p>チェロはここで、ピアソラ自身の楽器であるバンドネオンの役を引き受けます。蛇腹が鋭く引かれて音がすっと途切れる、あの乾いた手触りを弓で作ること。それがこの曲の入口です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="m2" class="piece">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <span class="p-n">02</span>
+      <span>
+        <span class="p-cmp">Johannes Brahms <i>1833–1897</i></span>
+        <h3 class="p-ttl">『6つの小品』より「間奏曲」Op.118-2</h3>
+        <p class="p-sub">6 Klavierstücke Op.118 — No.2 Intermezzo in A major</p>
+        <div class="chips">
+          <span class="chip">作曲 <b>1893</b></span>
+          <span class="chip">献呈 <b>Clara Schumann</b></span>
+        </div>
+        <div class="pfline">
+          <span class="pf"><img src="images/p-takebe.jpg" alt=""><span><small>Piano ─ 男子演奏会Special</small><b>武部 歓多</b></span></span>
+        </div>
+      </span>
+    </div>
+    <div class="note reveal">
+      <p>1893年、ブラームスは60歳でした。交響曲や協奏曲といった大きな器はすでに書き終えていて、この時期の彼が選んだのは、ピアノの小品という最も親密な形式です。『6つの小品』Op.118 はその一冊で、全6曲がクララ・シューマンに献呈されました。二人が出会ってから、40年以上が経っていました。</p>
+      <p>曲は3拍子ですが、1拍目の強拍からは始まりません。3拍目の弱起から、ためらうように入ってきます。そこに置かれた短い音型が、この曲の全体を支配します。二度目に現れるとき、旋律は低い音から7度も跳ね上がります。遠くにいる人へ向けた呼びかけのようです。</p>
+      <p>この呼びかけは、曲の中で8回繰り返されます。旋律は同じでも、その下で動く内声が毎回変わっていく。同じ言葉を、違う記憶を添えて言い直しているような時間です。</p>
+      <p>中間部で音楽は嬰ヘ短調に翳り、調を次々に変えながらニ短調まで沈みます。そこから一転してテンポが落ち、嬰ヘ長調の静かなカノンが現れます。曲の重心は、この場所にあります。</p>
+      <p>最後は、極限まで弱めたイ長調の主和音で閉じられます。楽譜を受け取ったクララは、こう書き送りました。</p>
+      <p class="pull">小さな作品の中に、驚くほど豊かな感情が詰まっている。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section id="m3" class="piece alt">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <span class="p-n">03</span>
+      <span>
+        <span class="p-cmp">Astor Piazzolla <i>1921–1992</i></span>
+        <h3 class="p-ttl">リベルタンゴ</h3>
+        <p class="p-sub">Libertango</p>
+        <div class="chips">
+          <span class="chip">作曲 <b>1974</b></span>
+        </div>
+        <div class="pfline">
+          <span class="pf"><img src="images/p-nakagawa.jpg" alt=""><span><small>Piano ─ 男子演奏会Special</small><b>中川 耀太</b></span></span>
+        </div>
+      </span>
+    </div>
+    <div class="note reveal">
+      <p>「リベルタンゴ」は1974年、ミラノで録音・出版されました。題はスペイン語の「リベルタ（自由）」と「タンゴ」を合わせた造語です。</p>
+      <p>前年の1973年、ピアソラは心臓発作で倒れ、療養と新しい拠点を求めてアルゼンチンを離れ、イタリアへ移ります。そこで彼がエージェントから求められたのは、ラジオでかかるような分かりやすい曲でした。売れる音楽を、という圧力に、彼は前衛性を手放さないまま応えます。その答えがこの曲です。</p>
+      <p>骨格にあるのは、バロック音楽のパッサカリア──同じ低音の流れを執拗に繰り返し、その上で旋律を変えていく手法です。半音ずつ下りながら循環するベースが止まらずに回り続け、そこにバンドネオン、チェロ、ヴァイオリンが順に乗っていきます。解決しないまま前へ転がり続ける3分間です。</p>
+      <p>最初の録音には、エレキベース、ドラムス、ハモンドオルガン、マリンバまでが動員されました。伝統的なタンゴの編成からは完全に外れた人選です。</p>
+      <p class="pull">リベルタンゴは、私が演奏家に許す自由を表している。彼らの限界は、外からの圧力ではなく、彼ら自身の能力によってのみ決まる。</p>
+      <p>ピアソラはそう語っています。本日はピアノ一台で演奏します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section id="m4" class="piece">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <span class="p-n">04</span>
+      <span>
+        <span class="p-cmp">P. I. Tchaikovsky <i>1840–1893</i></span>
+        <h3 class="p-ttl">『くるみ割り人形』Op.71a より「花のワルツ」</h3>
+        <p class="p-sub">The Nutcracker Suite — Waltz of the Flowers / arr. Eduard Langer, ed. Constantin von Sternberg</p>
+        <div class="chips">
+          <span class="chip">作曲 <b>1892</b></span>
+          <span class="chip">編成 <b>連弾（1台4手）</b></span>
+        </div>
+        <div class="pfline">
+          <span class="pf"><img src="images/p-takebe.jpg" alt=""><span><small>Piano ─ 男子演奏会Special</small><b>武部 歓多</b></span></span>
+          <span class="pf"><img src="images/p-nakagawa.jpg" alt=""><span><small>Piano ─ 男子演奏会Special</small><b>中川 耀太</b></span></span>
+        </div>
+      </span>
+    </div>
+    <div class="note reveal">
+      <p>『くるみ割り人形』は、チャイコフスキー最後のバレエです。1892年12月にサンクトペテルブルクで初演されましたが、その前に作曲者自身が8曲を抜き出して演奏会用の組曲を編み、同年3月に指揮をしています。こちらは何曲もアンコールされるほどの大成功でした。「花のワルツ」は、その組曲を締めくくる353小節の大曲です。</p>
+      <p>曲はハープの長いカデンツァから始まります。夢のような分散和音が二度、ふっと途切れる瞬間があり、そこで緊張が生まれます。低弦がワルツを刻み出すと、4本のホルンが斉奏で主題を歌い上げる。続いてヴァイオリンが受け取り、中間ではオーボエが回想するような旋律を奏でます。最後は打楽器とハープを巻き込んで、全楽器で華やかに閉じられます。</p>
+      <p>本日演奏するのは、この管弦楽曲を1台のピアノで2人が弾く連弾版です。編曲はエドゥアルト・ランガー。モスクワ音楽院の教授を務め、チャイコフスキー作品のピアノ編曲を数多く手がけて作曲者の信頼を得た人物です。校訂はコンスタンティン・フォン・シュターンベルクによります。</p>
+      <p>録音技術がまだ育っていなかった19世紀、連弾はオーケストラを家庭へ運ぶための主要な手段でした。ランガーの編曲は、その目的に忠実です。現代の編曲がしばしば音を間引いて弾きやすくするのに対し、彼はオーケストラの内声も対位法も省きません。結果として、低音側を受け持つ奏者の左手には、コントラバスもチェロもファゴットもトロンボーンも集まってきます。</p>
+      <p>4本の手が1台の鍵盤を分け合って、ハープも、ホルンも、オーボエも作る。そういう曲です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 鱒 ================= -->
+<section id="m5" class="piece alt">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <span class="p-n">05</span>
+      <span>
+        <span class="p-cmp">Franz Schubert <i>1797–1828</i></span>
+        <h3 class="p-ttl">ピアノ五重奏曲 イ長調 D667「鱒」</h3>
+        <p class="p-sub">Klavierquintett A-dur Op.post.114 D667 “Die Forelle”</p>
+        <div class="chips">
+          <span class="chip">作曲 <b>1819</b>（22歳）</span>
+          <span class="chip">出版 <b>1829</b>（没後）</span>
+        </div>
+        <div class="pfline">
+          <span class="pf"><img src="images/p-piano.jpg" alt=""><span><small>Piano</small><b>中居 瑞葉</b></span></span>
+          <span class="pf"><img src="images/p-violin.jpg" alt=""><span><small>Violin</small><b>田代 七菜美</b></span></span>
+          <span class="pf"><img src="images/p-viola.jpg" alt=""><span><small>Viola</small><b>藤田 友喜</b></span></span>
+          <span class="pf"><img src="images/p-cello.jpg" alt=""><span><small>Violoncello</small><b>佐々木 杜洋</b></span></span>
+          <span class="pf"><img src="images/p-bass.jpg" alt=""><span><small>Contrabass</small><b>小野寺 悠斗</b></span></span>
+        </div>
+      </span>
+    </div>
+
+    <div class="note reveal">
+      <p>1819年の夏、22歳のシューベルトは、歌手ヨハン・ミヒャエル・フォーグルと連れ立ってウィーンを離れ、上オーストリアのシュタイアーへ徒歩旅行に出ました。生涯のほとんどを都会で過ごした彼にとって、田園でのひと夏は大きな解放だったようです。この曲には、その夏の陽射しがそのまま残っています。</p>
+      <p>滞在先で出会ったのが、地元の鉱山業者で、アマチュアのチェロ奏者でもあったシルヴェスター・パウムガルトナーでした。彼は自邸のサロンで演奏するための曲をシューベルトに依頼し、二つの注文を付けます。一つは、当時サロンで人気だったフンメルの七重奏曲の五重奏編曲版と同じ編成で書くこと。もう一つは、自分が愛聴していた1817年の歌曲「鱒」の旋律を使うことでした。</p>
+      <p>一つ目の注文が、この曲の響きを決めました。ピアノ五重奏曲といえば普通はピアノと弦楽四重奏ですが、ここでは第2ヴァイオリンが抜け、代わりにコントラバスが入ります。最低音を支える役目がコントラバスへ移ったことで、ピアノの左手は低音の義務から解放されました。両手がオクターブで揃って高い音域を駆ける──水面がきらめくようなあの透明な響きは、この編成から生まれています。</p>
+      <p>二つ目の注文が、第4楽章です。もとの歌曲の詩は、澄んだ小川を泳ぐ鱒を描くところから始まります。ところが後半で釣り人が現れ、わざと水を濁らせて鱒を釣り上げてしまう。無邪気な自然の情景に見えて、その裏では死が待っている詩です。</p>
+      <p class="pull">いちばん明るい陽射しの中に、失われることへの恐れが織り込まれています。</p>
+      <p>変奏はこう進みます。まず主題を、ピアノが休んだまま弦だけが歌います。第1変奏でピアノが旋律を引き取り、第2変奏ではヴィオラへ、第3変奏では低音のチェロへと主役が移っていく。第4変奏で突然ニ短調に暗転し、コントラバスが重く主題を担ぎ、ピアノが和音を叩きつけます。釣り人が川を濁す場面です。第5変奏は変ロ長調の遠い場所へ迷い込み、最後にニ長調へ戻ったとき、ようやく歌曲の原曲にあった六連符の伴奏──跳ねる鱒の音型が、完全な姿で現れます。</p>
+      <p>この六連符は、第4楽章だけのものではありません。スケルツォを除く4つの楽章すべてに顔を出し、5つの楽章をひとつにつないでいます。</p>
+      <p>全5楽章という構成も、当時の室内楽としては変則的です。終楽章の終わり近くには、わざと違う調に着地してみせる「偽の終止」という悪戯が仕掛けられています。それが正されて、曲はイ長調の祝祭の中で閉じられます。</p>
+      <p>生前に出版されることはありませんでした。初版が出たのは、シューベルトが世を去った翌年、1829年のことです。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CAST ================= -->
+<section id="cast">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <p class="s-no">02 ── Cast</p>
+      <h2 class="s-t">THE <em>PLAYERS</em></h2>
+      <p class="s-j">出演者</p>
+    </div>
+    <div class="pgrid">
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-piano.jpg" alt="中居 瑞葉">
+        <p class="role">Piano</p>
+        <h3 class="nm">中居 瑞葉</h3>
+        <div class="bio">
+          <p>仙台第一高等学校、宮城教育大学教育心理学コース卒業。宮城学院女子大学学芸学部音楽科研究生を、研究生修了リサイタルを開催し修了。桐朋学園大学大学院音楽研究科修士課程修了。</p>
+          <p>第二回ドビュッシー国際ピアノコンクール第4位。第40回JPTAピアノ・オーディションB部門地区大会優秀賞及び東北支部特別賞、全国大会優良賞。仙台フィルハーモニー管弦楽団と共演（日演連主催）。</p>
+          <p>これまでに八巻淑子、両口紗智子、手塚真人、植木由利子、鶴園紫磯子の各氏に師事。ドイツ国立シュトゥットガルト音楽大学教授によるマスタークラスを受講料免除にて受講するなど、多数のマスタークラスを受講。上田晴子、Jean-Marie Cottet、Pascal Rogé各氏の公開レッスンを受講。</p>
+          <p>宮城学院女子大学音楽リエゾンセンター認定演奏員。日本ピアノ教育連盟会員。</p>
+          <p>島村楽器音楽教室ピアノ科講師。常盤木学園高等学校講師（音楽科）。</p>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-violin.jpg" alt="田代 七菜美">
+        <p class="role">Violin</p>
+        <h3 class="nm">田代 七菜美</h3>
+        <div class="bio">
+          <p>仙台市出身。5歳よりヴァイオリンを始める。仙台ジュニアオーケストラに7年在籍。宮城教育大学音楽教育専攻卒業。同大学音楽教育専修了。在学中、多岐にわたりソロやアンサンブルで演奏活動を行う。宮城教育大学交響楽団ではコンサートマスターを務め、定期演奏会や依頼の演奏会出演に加え、山田和樹、パスカル・ヴェロ、広上淳一、五嶋龍の各氏と演奏会や講習会で共演。</p>
+          <p>これまでに熊井雅美、西本幸弘の各氏に師事。</p>
+          <p>現在、ソロ、アンサンブル、オーケストラなど幅広く演奏活動を行う。また音楽教室でのレッスンに加え、高校や大学のオーケストラ指導や全日本ジュニアクラシック音楽コンクールの審査員を務めるなど、後進の指導にも精力的にあたっている。</p>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-viola.jpg" alt="藤田 友喜">
+        <p class="role">Viola</p>
+        <h3 class="nm">藤田 友喜</h3>
+        <div class="bio">
+          <p>4歳よりヴァイオリンを始め、大学3年次よりヴィオラの演奏を始める。福島県立橘高等学校、福島大学音楽科、及び福島大学大学院音楽科卒業。</p>
+          <p>2016年にベルリンフィルハーモニー管弦楽団の元首席奏者である、ライナー・モーク氏のマスタークラスを受講。また、2016年より、毎年に渡りウィーンを訪れ、ウィーン音楽大学教授であるゲオルク・ハーマン氏のプライベートレッスンを受ける。</p>
+          <p>2019年7月から10月にかけて仙台フィルハーモニー管弦楽団の演奏会に客演奏者として出演。現在は、フリーランスとして、オーケストラや室内楽の演奏会に出演するなど演奏活動を行う。</p>
+          <p>2019年より藤田ヴィオラ・ヴァイオリン教室を主宰し、全日本ジュニアクラシック音楽コンクールの審査員を務めるほか、福島高校、福島県立医科大学、醸芳小学校の部活指導を行うなど、後進の指導にも力を入れている。</p>
+          <p>これまでにヴァイオリンを保井頌子、ヴィオラを井野邊大輔、室内楽を金谷昌治、各氏に師事。</p>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-cello.jpg" alt="佐々木 杜洋">
+        <p class="role">Violoncello</p>
+        <h3 class="nm">佐々木 杜洋</h3>
+        <div class="bio">
+          <p>仙台市在住。常盤木学園高等学校音楽科、山形大学音楽芸術コース、同大学院音楽芸術分野卒業。</p>
+          <p>2026年に杜音株式会社を設立。「みんなに音楽を」をミッションとし、弦楽器専門店“杜音バイオリン”、音楽教室“杜音ミュージック”、YouTubeチャンネル“杜音スタジオ”など、多角的な音楽事業を展開する。</p>
+          <p>2021年に弦楽ロックバンド“VA/VC”を結成。ライブやイベントなどで活動し、定禅寺ストリートジャズフェスティバル、島村楽器弦楽器フェスタなどに出演する。</p>
+          <p>これまでに塚野淳一、北本秀樹、久良木夏海の各氏に師事。山形大学と山形交響楽団の連携による音楽教育推進事業にて、鈴木秀美氏の公開レッスンを受講。</p>
+          <p>Spotify他にて、ポッドキャスト“佐々木杜洋のスタジオ”を配信中。</p>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-bass.jpg" alt="小野寺 悠斗">
+        <p class="role">Contrabass</p>
+        <h3 class="nm">小野寺 悠斗</h3>
+        <div class="bio">
+          <p>宮城県大和町出身。9歳よりコントラバスを始める。</p>
+          <p>題名のない音楽会“山田和樹が育む未来オーケストラ”、全国音楽高等学校合同オーケストラなどに出演。</p>
+          <p>第38回宮城県管打楽器ソロコンテスト、JBA東北大会中学生の部金賞。全日本管楽コンクール奨励賞。</p>
+          <p>これまでにコントラバスを名和俊、谷口正美に師事。ジュニアオーケストラでは亀子政孝、田中洸太郎、髙橋彗希の各氏の指導を受ける。</p>
+        </div>
+      </article>
+
+      <article class="pc guest reveal">
+        <img class="av" src="images/p-guest.jpg" alt="男子演奏会Special">
+        <div>
+          <p class="role">Guest</p>
+          <h3 class="nm">男子演奏会Special</h3>
+          <div class="bio">
+            <p>「声に出して笑える演奏会」をコンセプトに、常盤木学園高等学校卒業生・在校生有志をはじめ、宮城にゆかりのある男子を集めた演奏家集団。</p>
+          </div>
+          <div class="pnames">
+            <span><small>Piano</small>中川 耀太</span>
+            <span><small>Piano</small>武部 歓多</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-nakagawa.jpg" alt="中川 耀太">
+        <p class="role">Piano ─ 男子演奏会Special</p>
+        <h3 class="nm">中川 耀太</h3>
+        <div class="bio">
+          <p>宮城県出身。常盤木学園高等学校・武蔵野音楽大学を卒業。</p>
+          <p>ピアノを深谷清子、尾形牧子、コッホ中村幸子各氏に師事。</p>
+          <p>幼少より青少年ピアノコンクール、ピティナピアノコンペティション、夢コン、KOBE国際コンクールに出場し全国大会入賞、受賞歴多数。</p>
+          <p>現在は中学校で音楽の教鞭を執りつつ、「声を出して笑えるクラシックのSHOW」を目指して男子演奏会Specialを主催しながら演奏活動を行なっている。</p>
+        </div>
+      </article>
+
+      <article class="pc reveal">
+        <img class="av" src="images/p-takebe.jpg" alt="武部 歓多">
+        <p class="role">Piano ─ 男子演奏会Special</p>
+        <h3 class="nm">武部 歓多</h3>
+        <div class="bio">
+          <p>青森県八戸東高等学校表現科卒業。岩手大学教育学部音楽科をピアノ専攻で卒業。幼稚園・小学校・中学校（音楽）・高等学校（音楽）のそれぞれ1種免許状を取得。</p>
+          <p>2歳よりピアノをはじめ、これまでに佐藤彦大、多賀谷祐輔、藤井亜紀、大清水美紀子の各氏に師事。6歳よりドラムをはじめ、安ケ平勇人氏に師事。声楽を谷地畝（吉村）晶子、米谷毅彦、在原泉の各氏に師事。</p>
+          <p>現在は仙台市の公立中学校音楽科教諭。音楽教育と吹奏楽の指導に力を注いでいる。また、コンサートやコンクールの伴奏等、積極的な演奏活動を行っている。</p>
+          <p>八戸新人演奏会、仙台ひと・まち交流財団主催のコンサート、仙台クラシックフェスティバル関連事業など多数出演。</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFO ================= -->
+<section id="info" class="alt">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <p class="s-no">03 ── Information</p>
+      <h2 class="s-t">TODAY AT <em>VERDE</em></h2>
+      <p class="s-j">本日のご案内</p>
+    </div>
+
+    <div class="info">
+      <div class="ic reveal">
+        <h4>Date</h4>
+        <p class="big">2026.9.20 SUN</p>
+        <p>開場 15:00／開演 16:00／終演 18:00</p>
+        <p class="s">前半と後半の間に休憩を挟みます。</p>
+      </div>
+      <div class="ic reveal">
+        <h4>Venue</h4>
+        <p class="big">VERDE</p>
+        <p>カワイ仙台 4F コンサートサロン「ヴェルデ」<br>〒980-0911 宮城県仙台市青葉区一番町四丁目3-28</p>
+        <p class="s">地下鉄南北線「広瀬通駅」徒歩5分／地下鉄東西線「青葉通一番町駅」徒歩5分</p>
+      </div>
+      <div class="ic reveal">
+        <h4>Organizer</h4>
+        <p class="big">Morion Inc.</p>
+        <p>主催：杜音株式会社<br>TEL 050-1125-2898<br>MAIL studio@morionviolin.com</p>
+      </div>
+    </div>
+
+    <div class="notes reveal">
+      <h4>Notes</h4>
+      <ul>
+        <li>未就学児の入場はできません。</li>
+        <li>やむを得ない事情により出演者・曲目等が変更になる場合がございます。</li>
+        <li>客席内での写真撮影・録音・録画はご遠慮ください。</li>
+        <li>携帯電話等は電源をお切りいただくか、マナーモードに設定をお願いいたします。</li>
+      </ul>
+    </div>
+
+    <div class="s-head reveal" style="margin-top:clamp(56px,9vw,96px)">
+      <p class="s-no">04 ── About</p>
+      <h2 class="s-t">杜音株式会社</h2>
+      <p class="s-j">「みんなに音楽を」をミッションとし、2026年2月に創業。仙台発の音楽プラットフォーマーとして、多角的な音楽事業を展開しています。</p>
+    </div>
+    <div class="biz reveal">
+      <a class="bz" href="https://www.morion.co.jp/%E4%BA%8B%E6%A5%AD%E5%86%85%E5%AE%B9/%E6%9D%9C%E9%9F%B3%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%82%B7%E3%83%BC" target="_blank" rel="noopener"><b>杜音エージェンシー</b><small>音楽事務所</small></a>
+      <a class="bz" href="https://morionticket.com/" target="_blank" rel="noopener"><b>杜音チケット</b><small>電子チケットサービス</small></a>
+      <a class="bz" href="https://morionmusic.com/" target="_blank" rel="noopener"><b>杜音ミュージック</b><small>音楽教室</small></a>
+      <a class="bz" href="https://store.piascore.com/publishers/1476" target="_blank" rel="noopener"><b>杜音スコア</b><small>楽譜販売</small></a>
+      <a class="bz" href="https://morionviolin.com/" target="_blank" rel="noopener"><b>杜音バイオリン</b><small>弦楽器専門店</small></a>
+      <a class="bz" href="https://www.youtube.com/@morion_studio" target="_blank" rel="noopener"><b>杜音スタジオ</b><small>オウンドコンテンツ</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="images/morions.png" alt="morions">
+  <p class="f1">Morion Inc. Concert Series<br>Vol.1 ── 2026.9.20 SUN ── SENDAI</p>
+  <p class="f2">主催：杜音株式会社</p>
+</footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr'), prog=document.getElementById('prog');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    hdr.classList.toggle('solid', y>60);
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(y/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  var links=[].slice.call(document.querySelectorAll('#dots a'));
+  var secs=links.map(function(a){return document.getElementById(a.dataset.s)}).filter(Boolean);
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.toggle('on', a.dataset.s===e.target.id)});
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){spy.observe(s)});
+})();
+</script>
+</body>
+</html>
