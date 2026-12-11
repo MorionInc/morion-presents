@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christmas Concert by #duo! ｜プログラム｜MORION PRESENTS</title>
+<meta name="description" content="2026年12月17日（木）SORA CAFE。ピアノ加納実紗とチェロ佐々木杜洋による、MORION PRESENTS「Christmas Concert by #duo!」のプログラムです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1322">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas Concert by #duo! ｜プログラム">
+<meta property="og:description" content="2026.12.17 THU / SORA CAFE　ピアノ 加納実紗・チェロ 佐々木杜洋">
+<meta property="og:image" content="https://morioninc.github.io/morion-presents/christmas-duo/images/og.jpg">
+<meta property="og:url" content="https://morioninc.github.io/morion-presents/christmas-duo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://morioninc.github.io/morion-presents/christmas-duo/">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1322; --night2:#111c31; --ink:#f6efe3; --mute:#b9b3a8; --dim:#7f8696;
+  --gold:#f2c66d; --amber:#ffb85c; --ember:#e8894a; --line:rgba(242,198,109,.28);
+  --xmas:#e25b55; --classic:#f2c66d; --japan:#9ccfee; --world:#7fcaa5;
+  --script:"Pinyon Script",cursive; --serif:"Cormorant Garamond",serif;
+  --mincho:"Shippori Mincho",serif; --sans:"Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.9;letter-spacing:.03em;overflow-x:hidden;font-variant-numeric:lining-nums}
+svg text{font-variant-numeric:lining-nums}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.bp{word-break:keep-all;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:balance}
+.jp-long{word-break:break-all;line-break:strict;text-align:justify}
+
+/* ---------- 背景：雪と夜空 ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sky{position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(90vmax 60vmax at 50% 118%, rgba(255,170,80,.13), transparent 60%),
+    radial-gradient(60vmax 50vmax at 85% -10%, rgba(110,140,200,.09), transparent 60%),
+    linear-gradient(#03060d, #050a14 45%, #090e1a)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:max(100svh,680px);display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;text-align:center;padding:calc(8vh + 74px) 20px 0;overflow:hidden}
+#city{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;z-index:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;pointer-events:none;
+  background:radial-gradient(70% 100% at 50% 100%,rgba(255,170,80,.22),transparent 70%)}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;z-index:2;pointer-events:none;
+  background:linear-gradient(rgba(11,19,34,0),var(--night))}
+.hero-in{position:relative;z-index:2}
+.presents{font-family:var(--serif);letter-spacing:.42em;font-size:12px;color:var(--gold);margin:0 0 6px;padding-left:.42em}
+h1{margin:0;font-weight:400;line-height:1}
+h1 .logo{width:min(560px,88vw);margin:0 auto;filter:drop-shadow(0 0 22px rgba(255,196,110,.35)) drop-shadow(0 0 2px rgba(255,255,255,.5))}
+.date{margin:20px auto 0;display:inline-flex;align-items:center;gap:16px;
+  font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:15px;color:#fff;
+  padding:8px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(11,19,34,.45);backdrop-filter:blur(3px)}
+.date b{font-size:24px;font-weight:600;letter-spacing:.08em}
+.date span,.date b{white-space:nowrap}
+.date i{width:1px;height:18px;background:var(--line)}
+.who{margin:14px 0 0;font-size:13px;letter-spacing:.16em;color:var(--mute)}
+.who em{font-style:normal;display:inline-block;white-space:nowrap;margin:0 .6em}
+.who span{color:#fff;font-family:var(--mincho);font-size:15px;margin-left:.4em}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@keyframes drip{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- Section 共通 ---------- */
+main{position:relative;z-index:2}
+section{padding:96px 20px;max-width:1040px;margin:0 auto}
+.sec-h{text-align:center;margin:0 0 44px}
+.sec-h .en{display:block;font-family:var(--script);font-size:clamp(44px,9vw,72px);line-height:1.1;color:var(--gold);
+  text-shadow:0 0 18px rgba(242,198,109,.25)}
+.sec-h .ja{display:block;font-family:var(--mincho);font-size:14px;letter-spacing:.3em;color:var(--mute);margin-top:4px}
+.panel{background:linear-gradient(180deg,rgba(255,240,215,.06),rgba(255,240,215,.025));
+  border:1px solid rgba(242,198,109,.18);border-radius:22px;backdrop-filter:blur(2px)}
+
+/* ---------- Live ---------- */
+#live{padding-top:70px;padding-bottom:0}
+.live{display:grid;grid-template-columns:auto 1fr auto;gap:18px 24px;align-items:center;padding:24px 28px}
+.live-ic{width:64px;height:46px;border-radius:12px;background:#e33;display:grid;place-items:center;box-shadow:0 0 26px rgba(238,51,51,.35)}
+.live-ic::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.live-k{margin:0;font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.live h2{margin:2px 0 0;font-family:var(--mincho);font-size:clamp(18px,3.6vw,22px);letter-spacing:.08em;line-height:1.6}
+.live-t{margin:2px 0 0;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.btn.off{background:transparent;color:var(--mute);border:1px solid var(--line);box-shadow:none;cursor:default;margin-top:0}
+.live .btn{margin-top:0;white-space:nowrap}
+
+/* ---------- #duo ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pf{padding:28px 26px 26px;text-align:center}
+.santa{position:relative;display:block;width:min(230px,70%);margin:0 auto 20px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.win{position:relative;width:100%;aspect-ratio:3/4;transition:box-shadow .5s ease;border-radius:999px 999px 14px 14px;
+  overflow:hidden;border:2px solid rgba(242,198,109,.55);
+  box-shadow:0 0 0 6px rgba(11,19,34,.8),0 0 0 7px rgba(242,198,109,.25),0 0 50px rgba(255,180,90,.25)}
+.win img{width:100%;height:100%;object-fit:cover}
+.win.piano img{object-position:50% 12%}
+.santa svg.dress{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.santa .hat,.santa .beard{opacity:0;transition:opacity .35s ease,transform .6s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.santa .hat{transform:translateY(-60%) rotate(-14deg)}
+.santa .beard{transform:scale(.6);transform-origin:50% 0}
+.santa.on .hat,.santa.on .beard{opacity:1;transform:none}
+.santa.on .beard{transition-delay:.12s}
+.santa.on .win{box-shadow:0 0 0 6px rgba(11,19,34,.8),0 0 0 7px rgba(226,91,85,.55),0 0 60px rgba(226,91,85,.35)}
+.santa .spark{opacity:0}
+.santa.pop .spark{animation:spk .9s ease-out forwards}
+@keyframes spk{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+.santa .sp{position:absolute;left:50%;top:22%;width:8px;height:8px;margin:-4px;pointer-events:none;
+  background:radial-gradient(circle,#fff6d8 0 30%,rgba(242,198,109,.8) 45%,transparent 70%);border-radius:50%}
+.santa.hint .win{animation:hint 1.6s ease-in-out}
+@keyframes hint{0%,100%{box-shadow:0 0 0 6px rgba(11,19,34,.8),0 0 0 7px rgba(242,198,109,.25),0 0 50px rgba(255,180,90,.25)}
+  45%{box-shadow:0 0 0 6px rgba(11,19,34,.8),0 0 0 7px rgba(226,91,85,.5),0 0 56px rgba(226,91,85,.32)}}
+.ig{display:flex;width:max-content;margin:-12px auto 30px;align-items:center;gap:9px;padding:9px 20px 9px 14px;border-radius:999px;text-decoration:none;
+  color:var(--ink);font-size:13px;letter-spacing:.08em;border:1px solid rgba(242,198,109,.35);background:rgba(255,240,215,.05);transition:border-color .3s,background .3s}
+.ig:hover{border-color:rgba(242,198,109,.7);background:rgba(255,240,215,.1)}
+.ig svg{width:22px;height:22px;flex:none}
+.ig small{display:block;font-size:10px;color:var(--gold);letter-spacing:.14em;line-height:1.3}
+.pf .inst{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold);letter-spacing:.12em}
+.pf h3{font-family:var(--mincho);font-weight:700;font-size:26px;letter-spacing:.2em;margin:2px 0 16px;padding-left:.2em}
+.pf .jp-long{font-size:13.5px;line-height:2;color:#ddd6ca;text-align:justify;margin:0}
+.pf .jp-long p{margin:0 0 .4em}
+.duo-mark{text-align:center;font-family:var(--script);font-size:30px;color:var(--gold);margin:-6px 0 26px}
+
+/* ---------- Program ---------- */
+.plist{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:p}
+.pc.wide{grid-column:1/-1}
+.pc{position:relative;display:grid;grid-template-columns:62px 1fr;gap:4px 16px;padding:20px 22px 20px 18px;scroll-margin-top:30px;
+  transition:box-shadow .4s, border-color .4s}
+.pc.flash{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 40%,transparent)}
+.pc .num{grid-row:1/span 3;position:relative;width:54px;height:70px;align-self:start;margin-top:-8px}
+.pc .num svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pc .num span{position:absolute;left:0;right:0;top:60%;transform:translateY(-50%);text-align:center;
+  font-family:var(--serif);font-weight:600;font-size:21px;line-height:1;color:#1a1208}
+.pc h3{margin:0;font-family:var(--mincho);font-weight:700;font-size:clamp(19px,4.4vw,24px);line-height:1.45;letter-spacing:.06em}
+.pc h3 small{display:block;font-family:var(--mincho);font-weight:500;font-size:.62em;line-height:1.4;color:var(--mute);letter-spacing:.04em}
+.pc .by{margin:2px 0 0;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.pc .chain{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.pc .chain li{font-size:12.5px;padding:3px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:#f3e9da;white-space:nowrap}
+.pc .chain .ar{border:0;padding:0;color:var(--c)}
+.pc .note{grid-column:2;margin:12px 0 0;font-size:14px;line-height:2;color:#ddd6ca}
+.pc .note[hidden]{display:none}
+
+/* ---------- Venue ---------- */
+.vinfo{padding:28px 28px 24px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 64px;align-items:center}
+.vmini{width:260px;display:block}
+.vinfo .name{font-family:var(--serif);font-weight:600;font-size:38px;letter-spacing:.12em;line-height:1.1;color:#fff}
+.vinfo .name small{display:block;font-family:var(--mincho);font-size:13px;letter-spacing:.24em;color:var(--mute);margin-top:6px;font-weight:500}
+.vinfo address{font-style:normal;margin:18px 0 0;font-size:14px;line-height:1.9;color:#e8e0d2}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 20px;border-radius:999px;text-decoration:none;
+  font-size:13px;letter-spacing:.12em;color:#1a1208;background:linear-gradient(180deg,#ffd890,#f2b453);box-shadow:0 0 18px rgba(255,184,92,.3)}
+.notes{margin-top:22px;padding:22px 26px}
+.notes h3{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.notes ul{margin:0;padding-left:1.2em;font-size:14px;color:#e8e0d2}
+
+/* ---------- Flyer / Footer ---------- */
+.flyer img{width:100%;height:auto}
+.flyer{display:block;transition:transform .4s ease,box-shadow .4s ease;max-width:420px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(242,198,109,.2)}
+.flyer:hover{transform:translateY(-4px);box-shadow:0 26px 70px rgba(0,0,0,.65),0 0 0 1px rgba(242,198,109,.45),0 0 40px rgba(255,184,92,.18)}
+.flyer-cap{text-align:center;margin:18px 0 0;font-size:13px;letter-spacing:.12em}
+.flyer-cap a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(242,198,109,.4);padding-bottom:2px}
+footer{position:relative;z-index:2;text-align:center;padding:70px 20px 60px;color:var(--dim);font-size:12px;letter-spacing:.12em}
+footer .logo{font-family:var(--script);font-size:34px;color:var(--gold);letter-spacing:0;line-height:1.2}
+footer p{margin:6px 0}
+.svc{max-width:880px;margin:0 auto 46px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;letter-spacing:.06em}
+.svc a{display:block;padding:16px 18px;border-radius:14px;text-decoration:none;border:1px solid rgba(242,198,109,.2);
+  background:rgba(255,240,215,.04);transition:border-color .3s,background .3s}
+.svc a:hover{border-color:rgba(242,198,109,.6);background:rgba(255,240,215,.08)}
+.svc small{display:block;font-size:11px;color:var(--gold);letter-spacing:.16em}
+.svc b{display:block;font-family:var(--mincho);font-size:16px;color:var(--ink);font-weight:700;margin-top:2px}
+.svc b::after{content:" ›";color:var(--gold);font-family:var(--sans);font-weight:400}
+.svc-h{font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--gold);margin:0 0 16px}
+
+/* 表示アニメーション */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:760px){
+  section{padding:76px 16px}
+  .duo,.plist{grid-template-columns:1fr}
+  .vinfo{grid-template-columns:1fr}
+  .vmini{width:100%;max-width:300px;margin-top:6px}
+  .svc{grid-template-columns:1fr 1fr}
+  .live{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 18px;gap:14px}
+  .live-ic{width:52px;height:38px}
+  .svc a{padding:14px 12px}
+  .svc b{font-size:14.5px;letter-spacing:0;white-space:nowrap}
+  .svc small{letter-spacing:.06em}
+  .date{gap:12px;padding:8px 18px;font-size:13px}
+  .date b{font-size:21px}
+  .pc{grid-template-columns:46px 1fr;gap:2px 12px;padding:18px 16px 18px 14px}
+  .pc .num{width:44px;height:58px;margin-top:-6px}
+  .pc .num span{font-size:17px}
+}
+@media (max-width:359px){.svc{grid-template-columns:1fr}.date{gap:9px;padding:7px 14px;font-size:12px;letter-spacing:.08em}.date b{font-size:18px}.who{font-size:12px}.who span{font-size:14px}}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="presents">MORION PRESENTS</p>
+    <h1><img class="logo" src="images/title.webp" alt="Christmas Concert by #duo!" width="1600" height="690"></h1>
+    <p class="date"><b>2026.12.17</b><span>THU</span><i></i><span>SORA CAFE</span></p>
+    <p class="who"><em>ピアノ<span>加納 実紗</span></em><em>チェロ<span>佐々木 杜洋</span></em></p>
+  </div>
+  <canvas id="city" aria-hidden="true"></canvas>
+</header>
+
+<main>
+<!-- ===== Live ===== -->
+<section id="live">
+  <div class="live panel rv">
+    <div class="live-ic" aria-hidden="true"></div>
+    <div>
+      <p class="live-k">LIVE STREAMING</p>
+      <h2 class="bp">第二部は、YouTubeでも配信いたします。</h2>
+      <p class="live-t">12.17 THU　20:15 開演</p>
+    </div>
+    <span class="btn off" id="liveBtn">配信URLは近日公開</span>
+  </div>
+</section>
+
+<!-- ===== #duo ===== -->
+<section id="duo">
+  <h2 class="sec-h rv"><span class="en">Players</span><span class="ja">出演</span></h2>
+  <div class="duo-mark rv">#duo!</div>
+  <a class="ig rv" href="https://www.instagram.com/cellopiano_duo/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f6c66a"/><stop offset=".5" stop-color="#e4466b"/><stop offset="1" stop-color="#8d4ad8"/></linearGradient></defs>
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igG)"/><rect x="6.3" y="6.3" width="11.4" height="11.4" rx="5.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.3" cy="6.8" r="1.2" fill="#fff"/></svg>
+    <span><small>#duo 公式Instagram</small>@cellopiano_duo</span>
+  </a>
+  <div class="duo">
+    <article class="pf panel rv">
+      <button type="button" class="santa" aria-pressed="false" aria-label="写真をタップするとサンタに変身します">
+      <div class="win piano"><img src="images/p-piano.jpg" alt="加納実紗" loading="lazy" width="600" height="800"></div>
+      <svg class="dress" viewBox="0 0 300 400" aria-hidden="true">
+        <g transform="translate(161 141) rotate(-3) scale(.56)"><g class="beard">
+          <path d="M-62,-4 C-66,40 -42,92 0,104 C42,92 66,40 62,-4 C38,16 -38,16 -62,-4Z" fill="#fbfaf7"/>
+          <g fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"><circle cx="-58" cy="18" r="14"/><circle cx="-52" cy="46" r="16"/><circle cx="-36" cy="72" r="17"/><circle cx="-14" cy="92" r="17"/><circle cx="14" cy="92" r="17"/><circle cx="36" cy="72" r="17"/><circle cx="52" cy="46" r="16"/><circle cx="58" cy="18" r="14"/></g>
+          <path d="M-46,30 C-40,70 -20,86 0,90 C20,86 40,70 46,30 C20,46 -20,46 -46,30Z" fill="#fbfaf7"/>
+          <path d="M0,4 C-14,-10 -40,-8 -50,6 C-38,20 -14,18 0,8 C14,18 38,20 50,6 C40,-8 14,-10 0,4Z" fill="#fff" stroke="#e4ded4" stroke-width="2"/>
+        </g></g>
+        <g transform="translate(152 64) rotate(-8) scale(.76)"><g class="hat">
+          <path d="M-66,-6 C-62,-70 -20,-112 40,-112 C76,-110 98,-92 100,-62 C84,-78 62,-78 50,-66 C58,-46 64,-26 68,-6Z" fill="#c8302f"/>
+          <path d="M-30,-60 C-10,-92 20,-104 44,-104 C10,-96 -10,-80 -22,-52Z" fill="#e5524c" opacity=".8"/>
+          <path d="M50,-66 C58,-46 64,-26 68,-6 L40,-6 C40,-30 44,-50 50,-66Z" fill="#9e2023" opacity=".6"/>
+          <circle cx="100" cy="-58" r="17" fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"/>
+          <rect x="-78" y="-18" width="158" height="34" rx="17" fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"/>
+          <g fill="#e9e4dc"><circle cx="-52" cy="0" r="4"/><circle cx="-20" cy="-4" r="4"/><circle cx="12" cy="2" r="4"/><circle cx="44" cy="-3" r="4"/></g>
+        </g></g>
+      </svg><i class="sp spark" style="--dx:-70px;--dy:-30px"></i><i class="sp spark" style="--dx:70px;--dy:-36px"></i><i class="sp spark" style="--dx:-50px;--dy:-70px"></i><i class="sp spark" style="--dx:50px;--dy:-74px"></i><i class="sp spark" style="--dx:0px;--dy:-86px"></i><i class="sp spark" style="--dx:-84px;--dy:10px"></i><i class="sp spark" style="--dx:84px;--dy:6px"></i><i class="sp spark" style="--dx:-30px;--dy:40px"></i><i class="sp spark" style="--dx:30px;--dy:44px"></i>
+      </button>
+      <div class="inst">Piano</div>
+      <h3>加納 実紗</h3>
+      <div class="jp-long">
+        <p>小学5年生よりピアノを始める。</p>
+        <p>山形県立山形北高等学校音楽科、山形大学音楽芸術コース、同大学院音楽芸術分野修了。</p>
+        <p>第25回山形県出身者新人演奏会に出演。</p>
+        <p>これまでにピアノを佐藤真紀子、知野礼美、松山元、古賀望子、三輪郁、菅原美穂の各氏に師事。</p>
+        <p>令和6年、保育士資格取得。全日本ピアノ指導者協会（ピティナ）会員。</p>
+        <p>現在、後進の指導にあたるほか、山形県・宮城県にて演奏の機会を広げている。</p>
+      </div>
+    </article>
+    <article class="pf panel rv">
+      <button type="button" class="santa" aria-pressed="false" aria-label="写真をタップするとサンタに変身します">
+      <div class="win"><img src="images/p-cello.jpg" alt="佐々木杜洋" loading="lazy" width="374" height="500"></div>
+      <svg class="dress" viewBox="0 0 300 400" aria-hidden="true">
+        <g transform="translate(196 136) rotate(-6) scale(.52)"><g class="beard">
+          <path d="M-62,-4 C-66,40 -42,92 0,104 C42,92 66,40 62,-4 C38,16 -38,16 -62,-4Z" fill="#fbfaf7"/>
+          <g fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"><circle cx="-58" cy="18" r="14"/><circle cx="-52" cy="46" r="16"/><circle cx="-36" cy="72" r="17"/><circle cx="-14" cy="92" r="17"/><circle cx="14" cy="92" r="17"/><circle cx="36" cy="72" r="17"/><circle cx="52" cy="46" r="16"/><circle cx="58" cy="18" r="14"/></g>
+          <path d="M-46,30 C-40,70 -20,86 0,90 C20,86 40,70 46,30 C20,46 -20,46 -46,30Z" fill="#fbfaf7"/>
+          <path d="M0,4 C-14,-10 -40,-8 -50,6 C-38,20 -14,18 0,8 C14,18 38,20 50,6 C40,-8 14,-10 0,4Z" fill="#fff" stroke="#e4ded4" stroke-width="2"/>
+        </g></g>
+        <g transform="translate(160 80) rotate(-10) scale(.8)"><g class="hat">
+          <path d="M-66,-6 C-62,-70 -20,-112 40,-112 C76,-110 98,-92 100,-62 C84,-78 62,-78 50,-66 C58,-46 64,-26 68,-6Z" fill="#c8302f"/>
+          <path d="M-30,-60 C-10,-92 20,-104 44,-104 C10,-96 -10,-80 -22,-52Z" fill="#e5524c" opacity=".8"/>
+          <path d="M50,-66 C58,-46 64,-26 68,-6 L40,-6 C40,-30 44,-50 50,-66Z" fill="#9e2023" opacity=".6"/>
+          <circle cx="100" cy="-58" r="17" fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"/>
+          <rect x="-78" y="-18" width="158" height="34" rx="17" fill="#fbfaf7" stroke="#e4ded4" stroke-width="2"/>
+          <g fill="#e9e4dc"><circle cx="-52" cy="0" r="4"/><circle cx="-20" cy="-4" r="4"/><circle cx="12" cy="2" r="4"/><circle cx="44" cy="-3" r="4"/></g>
+        </g></g>
+      </svg><i class="sp spark" style="--dx:-70px;--dy:-30px"></i><i class="sp spark" style="--dx:70px;--dy:-36px"></i><i class="sp spark" style="--dx:-50px;--dy:-70px"></i><i class="sp spark" style="--dx:50px;--dy:-74px"></i><i class="sp spark" style="--dx:0px;--dy:-86px"></i><i class="sp spark" style="--dx:-84px;--dy:10px"></i><i class="sp spark" style="--dx:84px;--dy:6px"></i><i class="sp spark" style="--dx:-30px;--dy:40px"></i><i class="sp spark" style="--dx:30px;--dy:44px"></i>
+      </button>
+      <div class="inst">Cello</div>
+      <h3>佐々木 杜洋</h3>
+      <div class="jp-long">
+        <p>仙台市在住。常盤木学園高等学校音楽科、山形大学音楽芸術コース、同大学院音楽芸術分野卒業。</p>
+        <p>2026年に杜音株式会社を設立。「みんなに音楽を」をミッションとし、弦楽器専門店"杜音バイオリン"、音楽教室"杜音ミュージック"、YouTubeチャンネル”杜音スタジオ”など、多角的な音楽事業を展開する。</p>
+        <p>2021年に弦楽ロックバンド"VA/VC"を結成。ライブやイベントなどで活動し、定禅寺ストリートジャズフェスティバル、島村楽器弦楽器フェスタなどに出演する。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Program ===== -->
+<section id="program">
+  <h2 class="sec-h rv"><span class="en">Program</span><span class="ja">プログラム</span></h2>
+  <ol class="plist" id="plist"></ol>
+  </section>
+
+<!-- ===== Venue ===== -->
+<section id="venue">
+  <h2 class="sec-h rv"><span class="en">Venue</span><span class="ja">会場</span></h2>
+  <div class="vinfo panel rv">
+    <div>
+      <div class="name">SORA CAFE<small>ソラカフェ</small></div>
+      <address>〒984-0065<br>宮城県仙台市若林区土樋8<br>パルメゾン土樋103</address>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BB%99%E5%8F%B0%E5%B8%82%E8%8B%A5%E6%9E%97%E5%8C%BA%E5%9C%9F%E6%A8%8B8%20%E3%83%91%E3%83%AB%E3%83%A1%E3%82%BE%E3%83%B3%E5%9C%9F%E6%A8%8B" target="_blank" rel="noopener">地図をひらく</a>
+    </div>
+    <svg class="vmini" viewBox="0 0 260 150" role="img" aria-label="地下鉄南北線 愛宕橋駅・河原町駅から徒歩5分">
+      <defs><radialGradient id="pinG"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#f2b453" stop-opacity="0"/></radialGradient></defs>
+      <text x="130" y="12" text-anchor="middle" fill="#b9b3a8" font-size="10" letter-spacing="2" font-family="Noto Sans JP">地下鉄南北線</text>
+      <line x1="14" y1="48" x2="246" y2="48" stroke="#2fa36b" stroke-width="5" stroke-linecap="round"/>
+      <g font-family="Noto Sans JP" font-size="9" fill="#7f8696" text-anchor="middle">
+        <circle cx="22" cy="48" r="4" fill="#0b1322" stroke="#2fa36b" stroke-width="2"/><text x="22" y="36">五橋</text>
+        <circle cx="238" cy="48" r="4" fill="#0b1322" stroke="#2fa36b" stroke-width="2"/><text x="232" y="36">長町一丁目</text>
+      </g>
+      <g font-family="Shippori Mincho" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">
+        <circle cx="82" cy="48" r="7" fill="#fff" stroke="#2fa36b" stroke-width="3"/><text x="82" y="32">愛宕橋</text>
+        <circle cx="178" cy="48" r="7" fill="#fff" stroke="#2fa36b" stroke-width="3"/><text x="178" y="32">河原町</text>
+      </g>
+      <path d="M82 57 Q92 100 123 114" fill="none" stroke="#f2c66d" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <path d="M178 57 Q168 100 137 114" fill="none" stroke="#f2c66d" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <text x="74" y="94" fill="#f2c66d" font-size="10" font-family="Noto Sans JP" text-anchor="middle">徒歩5分</text>
+      <text x="186" y="94" fill="#f2c66d" font-size="10" font-family="Noto Sans JP" text-anchor="middle">徒歩5分</text>
+      <circle cx="130" cy="118" r="22" fill="url(#pinG)" opacity=".7"/>
+      <path d="M130 130 C122 121 119 117 119 112 A11 11 0 1 1 141 112 C141 117 138 121 130 130Z" fill="#ffd890"/>
+      <circle cx="130" cy="112" r="3.8" fill="#1a1208"/>
+      <text x="130" y="146" text-anchor="middle" fill="#fff" font-size="11" letter-spacing="2" font-family="Cormorant Garamond" font-weight="600">SORA CAFE</text>
+    </svg>
+  </div>
+  <div class="notes panel rv">
+    <h3>NOTES</h3>
+    <ul>
+      <li class="bp">ご入場の際に、1オーダー以上をお願いしております。</li>
+      <li class="bp">曲目は変更になる場合がございます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="flyer">
+  <h2 class="sec-h rv"><span class="en">Flyer</span><span class="ja">チラシ</span></h2>
+  <a class="flyer rv" href="https://morionticket.com/products/1217-christmas-concert-duo" target="_blank" rel="noopener"><img src="images/flyer.jpg" alt="Christmas Concert by #duo! チラシ（杜音チケットの公演ページへ）" loading="lazy" width="900" height="1273"></a>
+  <p class="flyer-cap rv"><a href="https://morionticket.com/products/1217-christmas-concert-duo" target="_blank" rel="noopener">杜音チケットの公演ページへ ›</a></p>
+</section>
+</main>
+
+<footer>
+  <p class="svc-h">MORION INC.</p>
+  <nav class="svc" aria-label="杜音株式会社のサービス">
+    <a href="https://www.morion.co.jp/" target="_blank" rel="noopener"><small>会社情報</small><b>杜音株式会社</b></a>
+    <a href="https://morionviolin.com/" target="_blank" rel="noopener"><small>弦楽器専門店</small><b>杜音バイオリン</b></a>
+    <a href="https://morionmusic.com/" target="_blank" rel="noopener"><small>音楽教室</small><b>杜音ミュージック</b></a>
+    <a href="https://morionticket.com/" target="_blank" rel="noopener"><small>チケット販売</small><b>杜音チケット</b></a>
+    <a href="https://www.youtube.com/@morion_studio" target="_blank" rel="noopener"><small>YouTubeチャンネル</small><b>杜音スタジオ</b></a>
+    <a href="https://morioninc.github.io/morion-agency/" target="_blank" rel="noopener"><small>演奏のご依頼</small><b>杜音エージェンシー</b></a>
+  </nav>
+  <div class="logo">Merry Christmas</div>
+  <p>主催　杜音株式会社　Morion Inc.</p>
+  <p>TEL 050-1125-2898　／　studio@morionviolin.com</p>
+</footer>
+
+<script>
+/* ===== 第二部のYouTube配信URL（決まったら '' の中に入れる） ===== */
+const LIVE_URL='';
+if(LIVE_URL){const b=document.getElementById('liveBtn'),a=document.createElement('a');
+  a.className='btn';a.href=LIVE_URL;a.target='_blank';a.rel='noopener';a.textContent='YouTubeで見る';b.replaceWith(a);}
+
+/* ===== 曲目データ（解説文は note に入れると表示されます） ===== */
+const ORN=['#e25b55','#f2c66d','#9ccfee','#7fcaa5'];
+const PROGRAM=[
+  {t:"VIVANT",sub:"Main Theme",by:"千住 明",note:""},
+  {t:"クリスマスメドレー",by:"",note:""},
+  {t:"感傷的なワルツ",by:"チャイコフスキー",note:""},
+  {t:"白鳥",by:"サン＝サーンス",note:""},
+  {t:"リベルタンゴ",by:"ピアソラ",note:""},
+  {t:"情熱大陸",by:"葉加瀬 太郎",note:""},
+  {t:"雪の華",by:"中島 美嘉",note:""},
+  {t:"愛の讃歌",by:"エディット・ピアフ",note:""},
+  {t:"ホテル・カリフォルニア",by:"イーグルス",note:""},
+  {t:"ハッピー・クリスマス",sub:"（戦争は終わった）",by:"ジョン＆ヨーコ",note:""},
+  {t:"そりすべり",by:"アンダーソン",note:""}
+];
+
+/* 曲目カード */
+const pl=document.getElementById('plist');
+PROGRAM.forEach((p,i)=>{
+  const c=ORN[i%ORN.length], li=document.createElement('li');
+  li.className='pc panel rv'; li.id='p'+(i+1); li.style.setProperty('--c',c);
+  li.innerHTML=`<div class="num" aria-hidden="true"><svg viewBox="0 0 54 70">
+      <defs><radialGradient id="o${i}" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient></defs>
+      <circle cx="27" cy="42" r="30" fill="${c}" opacity=".28" style="filter:blur(8px)"/>
+      <circle cx="27" cy="4.5" r="3.4" fill="none" stroke="#d9b56a" stroke-width="1.6"/>
+      <rect x="20" y="8" width="14" height="9" rx="2" fill="#c9a45c"/>
+      <rect x="20" y="10.5" width="14" height="1.4" fill="#8a6c34"/><rect x="20" y="13.6" width="14" height="1.4" fill="#8a6c34"/>
+      <circle cx="27" cy="42" r="24" fill="url(#o${i})"/>
+      <ellipse cx="18.5" cy="32" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(28 18.5 32)"/>
+    </svg><span>${i+1}</span></div>
+    <h3 class="bp">${p.t}${p.sub?`<small>${p.sub}</small>`:''}</h3>
+    ${p.by?`<p class="by">${p.by}</p>`:''}
+    ${p.chain?`<ul class="chain">${p.chain.map(s=>`<li>${s}</li>`).join('<li class="ar">›</li>')}</ul>`:''}
+    <div class="note jp-long" ${p.note?'':'hidden'}>${p.note}</div>`;
+  pl.appendChild(li);
+});
+
+/* スクロールで表示 */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(window.devicePixelRatio||1,2);
+
+/* 写真をタップするとサンタに変身 */
+document.querySelectorAll('.santa').forEach(b=>b.addEventListener('click',()=>{
+  const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  if(on&&!reduce){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+}));
+
+// ヒント：写真が画面に入ったとき、一瞬だけ枠をほんのり赤く光らせる
+if(!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;
+  setTimeout(()=>{if(!b.classList.contains('on')){b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint')}},900)}}),{threshold:.7});
+  document.querySelectorAll('.santa').forEach(b=>{io.observe(b);b.addEventListener('animationend',e=>{if(e.animationName==='hint')b.classList.remove('hint')})});}
+
+/* しんしんと降る雪 */
+(function(){
+  const cv=document.getElementById('snow'), cx=cv.getContext('2d'); let W,H,F=[];
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.round(Math.min(340,W*H/4200));
+    F=Array.from({length:n},()=>mk(true));}
+  function mk(any){const z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,z,
+    r:.6+z*2.4,v:.25+z*.75,ph:Math.random()*6.28,a:.22+z*.4}}
+  function draw(){cx.clearRect(0,0,W,H);
+    for(const f of F){
+      if(!reduce){f.y+=f.v;f.ph+=.008+f.z*.01;f.x+=Math.sin(f.ph)*.35*f.z;}
+      if(f.y>H+10){Object.assign(f,mk(false))}
+      cx.beginPath();cx.fillStyle=`rgba(255,255,255,${f.a})`;cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);}
+  addEventListener('resize',()=>{size();if(reduce)draw()});size();draw();
+})();
+
+/* 夜空を駆けるそり：粉雪のきらめきと雪煙 */
+(function(){
+  const cv=document.getElementById('fx'), cx=cv.getContext('2d'), img=new Image();
+  img.src='images/sleigh.webp';
+  let W,H,P=[],last=performance.now(),t0=last-(+(location.hash.match(/fx=([\d.]+)/)||[])[1]||0)*1000;
+  const FLY=22, REST=5, IR=695/1400;
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+  addEventListener('resize',size);size();
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  // 画像上の位置（幅・高さに対する割合）
+  const RUN=[[.10,.97],[.22,.95],[.34,.92],[.46,.89]], HOOF=[[.47,.74],[.58,.79],[.66,.72],[.77,.70],[.86,.62],[.95,.60]], LAMP=[[.068,.61],[.15,.63]];
+  function pose(p,time){
+    const sw=Math.max(150,Math.min(W*.25,330)), sh=sw*IR;
+    const x=-sw*1.15+(W+sw*2.3)*p;
+    const y=sh*.55+H*(.07-.05*p)-H*.025*Math.sin(Math.PI*p)+Math.sin(time*7.5)*1.8;
+    const a=-.10+Math.sin(time*7.5+1)*.012;
+    return {x,y,sw,sh,a};
+  }
+  function world(o,u,v){const lx=(u-.5)*o.sw, ly=(v-.5)*o.sh, c=Math.cos(o.a), s=Math.sin(o.a);
+    return [o.x+lx*c-ly*s, o.y+lx*s+ly*c]}
+  function emit(o){
+    const k2=o.sw/330;
+    // きらめき（そりの滑走部とトナカイの足元から）
+    for(let k=0;k<5;k++){const [u,v]=RUN[Math.random()*RUN.length|0];const [x,y]=world(o,u+rnd(-.03,.03),v);
+      P.push({k:'s',x,y,vx:rnd(-1.3,-.2),vy:rnd(.1,.9),l:0,L:rnd(1.2,2.8),r:rnd(.6,2),g:Math.random()<.6,st:Math.random()<.18})}
+    for(let k=0;k<3;k++){const [u,v]=HOOF[Math.random()*HOOF.length|0];const [x,y]=world(o,u,v+rnd(0,.05));
+      P.push({k:'s',x,y,vx:rnd(-1.1,-.1),vy:rnd(.0,.6),l:0,L:rnd(.8,1.8),r:rnd(.5,1.6),g:Math.random()<.4,st:Math.random()<.12})}
+    // 雪煙（もくもく）
+    if(Math.random()<.55){const [u,v]=RUN[Math.random()*RUN.length|0];const [x,y]=world(o,u,v+.02);
+      P.push({k:'m',x,y,vx:rnd(-.6,-.15),vy:rnd(-.05,.2),l:0,L:rnd(2.2,3.6),r:rnd(10,22)*k2,R:rnd(48,95)*k2})}
+    if(Math.random()<.35){const [u,v]=HOOF[Math.random()*HOOF.length|0];const [x,y]=world(o,u,v+.06);
+      P.push({k:'m',x,y,vx:rnd(-.5,-.1),vy:rnd(0,.15),l:0,L:rnd(1.6,2.6),r:rnd(6,12)*k2,R:rnd(28,55)*k2})}
+  }
+  function star(x,y,r,a){cx.globalAlpha=a;cx.fillStyle='#fffbe8';cx.beginPath();
+    cx.moveTo(x,y-r*4);cx.quadraticCurveTo(x,y,x+r*4,y);cx.quadraticCurveTo(x,y,x,y+r*4);cx.quadraticCurveTo(x,y,x-r*4,y);cx.quadraticCurveTo(x,y,x,y-r*4);cx.fill()}
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    const time=(now-t0)/1000, ph=time%(FLY+REST), flying=ph<FLY, p=ph/FLY;
+    cx.clearRect(0,0,W,H);
+    let o=null;
+    if(flying&&img.complete){o=pose(p,time);if(!reduce)emit(o)}
+    // 雪煙
+    for(const q of P){if(q.k!=='m')continue;
+      q.l+=dt;q.x+=q.vx*60*dt;q.y+=q.vy*60*dt;const u=q.l/q.L, r=q.r+(q.R-q.r)*Math.sqrt(u), a=.16*Math.sin(Math.PI*Math.min(1,u));
+      const g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,r);g.addColorStop(0,`rgba(225,235,250,${a})`);g.addColorStop(1,'rgba(225,235,250,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,r,0,6.283);cx.fill()}
+    // そり本体＋ランタンの灯り
+    if(o){cx.save();cx.translate(o.x,o.y);cx.rotate(o.a);
+      cx.shadowColor='rgba(255,190,110,.35)';cx.shadowBlur=18;cx.drawImage(img,-o.sw/2,-o.sh/2,o.sw,o.sh);cx.restore();
+      cx.globalCompositeOperation='lighter';
+      for(const [u,v] of LAMP){const [x,y]=world(o,u,v), f=.55+.25*Math.sin(time*13+u*40)+.1*Math.random();
+        const g=cx.createRadialGradient(x,y,0,x,y,o.sw*.07);g.addColorStop(0,`rgba(255,200,120,${.55*f})`);g.addColorStop(1,'rgba(255,170,80,0)');
+        cx.fillStyle=g;cx.beginPath();cx.arc(x,y,o.sw*.07,0,6.283);cx.fill()}
+      cx.globalCompositeOperation='source-over'}
+    // きらめき
+    cx.globalCompositeOperation='lighter';
+    for(const q of P){if(q.k!=='s')continue;
+      q.l+=dt;q.vy+=.25*dt;q.x+=q.vx*60*dt*.6;q.y+=q.vy*60*dt*.6;
+      const u=q.l/q.L, tw=.6+.4*Math.sin(q.l*18+q.x), a=(1-u)*tw;
+      const col=q.g?'255,214,140':'235,242,255';
+      cx.globalAlpha=1;cx.fillStyle=`rgba(${col},${.18*a})`;cx.beginPath();cx.arc(q.x,q.y,q.r*3.2,0,6.283);cx.fill();
+      cx.fillStyle=`rgba(${col},${a})`;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.283);cx.fill();
+      if(q.st)star(q.x,q.y,q.r*.9,a*.9);cx.globalAlpha=1}
+    cx.globalCompositeOperation='source-over';
+    P=P.filter(q=>q.l<q.L); if(P.length>900)P.splice(0,P.length-900);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){img.onload=()=>{const o=pose(.22,0);cx.save();cx.translate(o.x,o.y);cx.rotate(o.a);cx.drawImage(img,-o.sw/2,-o.sh/2,o.sw,o.sh);cx.restore()}}
+  else requestAnimationFrame(frame);
+})();
+
+/* 光の並木（定禅寺通りのページェント） */
+(function(){
+  const cv=document.getElementById('city'), cx=cv.getContext('2d'); let W,H,base,tw=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function sprite(sz,stops){const c=document.createElement('canvas');c.width=c.height=sz;const d=c.getContext('2d'),g=d.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);
+    stops.forEach(([o,col])=>g.addColorStop(o,col));d.fillStyle=g;d.fillRect(0,0,sz,sz);return c}
+  const DOT=sprite(32,[[0,'rgba(255,238,190,1)'],[.25,'rgba(255,196,105,.9)'],[.55,'rgba(240,140,40,.25)'],[1,'rgba(230,120,30,0)']]);
+  const HAZE=sprite(128,[[0,'rgba(240,140,40,.5)'],[.5,'rgba(220,120,30,.16)'],[1,'rgba(200,100,20,0)']]);
+  let pts;
+  function size(){
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    base=document.createElement('canvas');base.width=W*DPR;base.height=H*DPR;const b=base.getContext('2d');b.setTransform(DPR,0,0,DPR,0,0);
+    tw=[];
+    // 遠景のビル（灯りの奥に沈む）
+    for(let x=-10;x<W;){const w=rnd(26,70),h=rnd(H*.25,H*.6);
+      b.fillStyle='#0a0f1b';b.fillRect(x,H-h,w,h);
+      for(let wy=H-h+8;wy<H-10;wy+=11)for(let wx=x+5;wx<x+w-6;wx+=9)
+        if(Math.random()<.18){b.fillStyle=`rgba(255,${190+Math.random()*40|0},120,${rnd(.2,.55)})`;b.fillRect(wx,wy,4,5)}
+      x+=w+rnd(2,8);}
+    const s=Math.min(1,Math.max(.62,W/1100));
+    // 奥の列→手前の列の順に描く
+    row(b,Math.max(7,Math.round(W/80)),H*.92,[.36,.48],.55*s,.5);
+    row(b,Math.max(5,Math.round(W/115)),H,[.5,.64],.8*s,.75);
+    row(b,Math.max(4,Math.round(W/150)),H+4,[.62,.78],s,1);
+    // 足元の照り返し
+    const g=b.createLinearGradient(0,H*.7,0,H);g.addColorStop(0,'rgba(255,170,70,0)');g.addColorStop(1,'rgba(255,170,70,.28)');
+    b.globalCompositeOperation='lighter';b.fillStyle=g;b.fillRect(0,H*.7,W,H*.3);b.globalCompositeOperation='source-over';
+  }
+  function row(b,n,y0,[h1,h2],sc,bright){
+    for(let i=0;i<n;i++){
+      const tx=(i+.5)*W/n+rnd(-W/n*.25,W/n*.25), th=rnd(H*h1,H*h2);
+      pts=[];
+      branch(b,tx,y0,-Math.PI/2+rnd(-.04,.04),th*.36,8*sc,0);
+      // 樹冠全体のにじみ
+      b.globalCompositeOperation='lighter';
+      b.globalAlpha=.55*bright;b.drawImage(HAZE,tx-th*.75,y0-th*1.25,th*1.5,th*1.25);
+      b.globalAlpha=.35*bright;b.drawImage(HAZE,tx-th*.35,y0-th*.6,th*.7,th*.6);
+      // 電球（大半は静止で下地に焼き込み、一部をまたたかせる）
+      for(const q of pts){const r=q.r*sc*(.8+.4*bright);
+        if(Math.random()<.025){tw.push({x:q.x,y:q.y,r:r*1.3,p:Math.random()*6.28,s:rnd(.8,2.2)})}
+        else{b.globalAlpha=bright*rnd(.3,.75);b.drawImage(DOT,q.x-r*2,q.y-r*2,r*4,r*4)}}
+      b.globalAlpha=1;b.globalCompositeOperation='source-over';
+    }
+  }
+  function branch(b,x,y,ang,len,w,depth){
+    const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
+    b.strokeStyle='#1a120c';b.lineWidth=Math.max(.6,w);b.lineCap='round';b.beginPath();b.moveTo(x,y);b.lineTo(x2,y2);b.stroke();
+    // 幹にも枝にも電球をびっしり巻く
+    const k=Math.round(len*(depth===0?.9:depth<3?.75:1.1)), sp=Math.max(1.5,w*.7)+(depth>=4?3:1);
+    for(let j=0;j<k;j++){const u=Math.random();pts.push({x:x+(x2-x)*u+rnd(-sp,sp),y:y+(y2-y)*u+rnd(-sp,sp),r:rnd(.7,1.5)})}
+    if(depth>=6||len<4)return;
+    const m=depth<1?3:depth<4?2+(Math.random()<.6):2;
+    for(let j=0;j<m;j++)branch(b,x2,y2,ang+rnd(-.5,.5)+(j-(m-1)/2)*.5,len*rnd(.6,.76),w*.6,depth+1);
+  }
+  let t=0;
+  function draw(){
+    cx.clearRect(0,0,W,H);cx.drawImage(base,0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+    for(const q of tw){cx.globalAlpha=reduce?.7:Math.max(0,.15+.85*Math.sin(t*q.s+q.p));cx.drawImage(DOT,q.x-q.r*2.5,q.y-q.r*2.5,q.r*5,q.r*5);}
+    cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+    t+=.02; if(!reduce)requestAnimationFrame(draw);
+  }
+  let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(()=>{if(cv.clientWidth!==W){size();if(reduce)draw()}},200)});
+  size();draw();
+})();
+</script>
+</body>
+</html>
