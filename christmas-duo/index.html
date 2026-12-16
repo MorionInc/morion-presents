@@ -127,7 +127,7 @@ section{padding:96px 20px;max-width:1040px;margin:0 auto}
 .duo-mark{text-align:center;font-family:var(--script);font-size:30px;color:var(--gold);margin:-6px 0 26px}
 
 /* ---------- Program ---------- */
-.plist{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:p}
+.plist{list-style:none;margin:34px auto 0;padding:0;display:grid;grid-template-columns:1fr;gap:14px;counter-reset:p;max-width:780px}
 .pc.wide{grid-column:1/-1}
 .pc{position:relative;display:grid;grid-template-columns:62px 1fr;gap:4px 16px;padding:20px 22px 20px 18px;scroll-margin-top:30px;
   transition:box-shadow .4s, border-color .4s}
@@ -144,6 +144,12 @@ section{padding:96px 20px;max-width:1040px;margin:0 auto}
 .pc .chain .ar{border:0;padding:0;color:var(--c)}
 .pc .note{grid-column:2;margin:12px 0 0;font-size:14px;line-height:2;color:#ddd6ca}
 .pc .note[hidden]{display:none}
+.nw{white-space:nowrap}
+.pc .parts{grid-column:2;display:grid;grid-template-columns:1fr;gap:18px;margin-top:14px}
+.pc .part{border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding-top:14px}
+.pc .part h4{margin:0;font-family:var(--mincho);font-weight:700;font-size:17px;line-height:1.5;letter-spacing:.04em;display:flex;gap:10px;align-items:baseline}
+.pc .part h4 i{font-style:normal;font-family:var(--serif);font-variant-numeric:lining-nums;font-size:14px;color:var(--c);flex:none}
+.pc .part .note{margin-top:8px}
 
 /* ---------- Venue ---------- */
 .vinfo{padding:28px 28px 24px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:10px 64px;align-items:center}
@@ -195,6 +201,7 @@ footer p{margin:6px 0}
   .pc{grid-template-columns:46px 1fr;gap:2px 12px;padding:18px 16px 18px 14px}
   .pc .num{width:44px;height:58px;margin-top:-6px}
   .pc .num span{font-size:17px}
+  .pc .parts,.pc .note{grid-column:1/-1}
 }
 @media (max-width:359px){.svc{grid-template-columns:1fr}.date{gap:9px;padding:7px 14px;font-size:12px;letter-spacing:.08em}.date b{font-size:18px}.who{font-size:12px}.who span{font-size:14px}}
 @media (prefers-reduced-motion:reduce){
@@ -380,24 +387,90 @@ if(LIVE_URL){const b=document.getElementById('liveBtn'),a=document.createElement
 /* ===== 曲目データ（解説文は note に入れると表示されます） ===== */
 const ORN=['#e25b55','#f2c66d','#9ccfee','#7fcaa5'];
 const PROGRAM=[
-  {t:"VIVANT",sub:"Main Theme",by:"千住 明",note:""},
-  {t:"クリスマスメドレー",by:"",note:""},
-  {t:"感傷的なワルツ",by:"チャイコフスキー",note:""},
-  {t:"白鳥",by:"サン＝サーンス",note:""},
-  {t:"リベルタンゴ",by:"ピアソラ",note:""},
-  {t:"情熱大陸",by:"葉加瀬 太郎",note:""},
-  {t:"雪の華",by:"中島 美嘉",note:""},
-  {t:"愛の讃歌",by:"エディット・ピアフ",note:""},
-  {t:"ホテル・カリフォルニア",by:"イーグルス",note:""},
-  {t:"ハッピー・クリスマス",sub:"（戦争は終わった）",by:"ジョン＆ヨーコ",note:""},
-  {t:"そりすべり",by:"アンダーソン",note:""}
+ {
+  "t": "VIVANT",
+  "sub": "Main Theme",
+  "by": "作曲：千住明",
+  "note": "2023年放送のTBS系日曜劇場『VIVANT』のメインテーマとして書き下ろされました。放送前に物語や役柄を一切公表しない異例の宣伝方針がとられた本作では、作曲を担当した千住明も最終話の結末を知らされないまま制作に臨み、「誰が何回聴いても対応できる、歌に勝つ曲」を目指して完成させたといいます。2026年には続編ドラマの放送に続き劇場版も公開され、シリーズを象徴する一曲となっています。"
+ },
+ {
+  "t": "クリスマスメドレー",
+  "by": "",
+  "note": "",
+  "parts": [
+   {
+    "t": "赤鼻のトナカイ",
+    "by": "作詞・作曲：ジョニー・マークス",
+    "note": "原案は1939年にアメリカの百貨店モンゴメリー・ワード社がクリスマス商戦の景品として無料配布した子ども向け小冊子です。執筆した社員ロバート・L・メイは童話『みにくいアヒルの子』に着想を得て、闘病中の妻を亡くす悲しみの中で物語を書き上げました。1949年に義弟のジョニー・マークスが楽曲化し、ジーン・オートリーの歌唱で大ヒットを記録して以来、世界中で愛されるクリスマスの定番曲となりました。"
+   },
+   {
+    "t": "あわてんぼうのサンタクロース",
+    "by": "作詞：吉岡治／作曲：小林亜星",
+    "note": "海外曲の翻訳ではなく、作詞家・吉岡治と作曲家・小林亜星によって生み出された日本オリジナルのクリスマス童謡です。のちに『天城越え』などの演歌を手がける吉岡と、数多くのCM音楽や歌謡曲を残した小林のコンビによる作品で、1960年代後半からNHKの幼児番組などを通じて全国の幼稚園や保育園に広まりました。クリスマス前にやってきたサンタクロースが煙突から落ち、慌てて帰っていく姿が描かれています。"
+   },
+   {
+    "t": "ジングルベル",
+    "by": "作詞・作曲：ジェームズ・ロード・ピアポント",
+    "note": "1857年にアメリカの牧師・音楽家ピアポントが『1頭立ての無蓋そり』の題名で発表しました。原詞にクリスマスへの言及はなく、本来は感謝祭で歌う冬のそり遊びの歌として作られたとされています。1965年12月にはNASAの宇宙船「ジェミニ6号」の乗組員が船内に持ち込んだ小型ハーモニカと鈴で本作を演奏しており、「宇宙空間で初めて演奏された楽曲」としてギネス世界記録にも認定されています。"
+   }
+  ]
+ },
+ {
+  "t": "感傷的なワルツ",
+  "by": "作曲：ピョートル・チャイコフスキー",
+  "note": "1882年に出版されたピアノ独奏曲集『6つの小品』作品51の最終曲で、今日では多様な編成で演奏されています。曲集の6曲はそれぞれ異なる女性に捧げられており、本作はチャイコフスキーが滞在先の屋敷で知り合ったフランス人家庭教師エンマ・ジャントンに献呈されました。記念博物館には彼女から作曲家へ11年間にわたり送られた188通の手紙が残されていますが、彼からの返信は1通も現存していません。"
+ },
+ {
+  "t": "白鳥",
+  "by": "作曲：カミーユ・サン＝サーンス",
+  "note": "1886年に休暇先のオーストリアで書かれた全14曲の組曲『動物の謝肉祭』の第13曲です。組曲には音楽界への皮肉や冗談が多く含まれていたため、サン＝サーンスは自身の評価が損なわれることを危惧して全曲の出版を死後まで禁じましたが、本作だけは例外として翌年の生前出版を認めました。1905年にアンナ・パヴロワがソロ・バレエ『瀕死の白鳥』として踊り始めたことで、世界的な知名度を得ました。"
+ },
+ {
+  "t": "リベルタンゴ",
+  "by": "作曲：アストル・ピアソラ",
+  "note": "アルゼンチン出身のピアソラが、不安定な母国の社会情勢を離れてイタリアへ拠点を移した1974年にミラノで録音・発表した同名アルバムの表題曲です。題名はスペイン語で「自由」を意味する「リベルタ」と「タンゴ」を掛け合わせた造語で、従来の枠組みにとらわれない自由な創作への意志が込められています。日本では1997年にヨーヨー・マの演奏がテレビCMに起用され、ピアソラの名が広く浸透する契機となりました。"
+ },
+ {
+  "t": "情熱大陸",
+  "by": "作曲：葉加瀬太郎",
+  "note": "1999年1月からTBS系ドキュメンタリー番組『情熱大陸』のオープニングテーマとして使用されている楽曲です。番組初期に葉加瀬太郎自身が取材対象として出演した縁で制作を依頼されましたが、当初は放送枠に合わせた短い曲として締め切り間際に仕上げたものだったといいます。放送後に視聴者からの反響が相次いだため演奏時間を広げたフルバージョンが制作され、現在では高校野球の応援など幅広い場面で親しまれています。"
+ },
+ {
+  "t": "雪の華",
+  "by": "作詞：Satomi／作曲：松本良喜",
+  "note": "2003年10月に中島美嘉の10作目のシングルとして発売され、本人出演のチョコレートCMソングに起用されました。同年の第45回日本レコード大賞では金賞および作詩賞を受賞しています。日本国内にとどまらずアジア圏を中心に多くの言語でカバーされており、なかでも2004年の韓国ドラマ『ごめん、愛してる』の主題歌となった韓国語版は現地で国民的ヒットを記録しました。2019年には本曲を原案とする恋愛映画も公開されています。"
+ },
+ {
+  "t": "愛の讃歌",
+  "by": "作詞：エディット・ピアフ／作曲：マルグリット・モノー",
+  "note": "フランスの歌手ピアフが恋人であるプロボクサーのマルセル・セルダンへの想いを綴り、1949年に初披露しました。直後にセルダンが飛行機事故で急逝したため、悲劇の愛を象徴する一曲として語り継がれています。原詞には「愛のためなら祖国や友も裏切る」という表現が含まれますが、日本では1952年に岩谷時子が無償の愛を誓う訳詞をつけて越路吹雪が歌ったことで、本国とは異なり結婚式の定番曲としても定着しました。"
+ },
+ {
+  "t": "ホテル・カリフォルニア",
+  "by": "作詞・作曲：ドン・フェルダー、ドン・ヘンリー、グレン・フライ",
+  "note": "1976年にイーグルスが発表した同名アルバムの表題曲で、第20回グラミー賞の最優秀レコード賞に輝きました。「決して立ち去ることのできないホテル」という歌詞の設定や、実在するビバリーヒルズ・ホテルを撮影したジャケット写真から様々な都市伝説も噂されましたが、メンバーのドン・ヘンリーは1970年代アメリカ社会における過剰な物質主義や成功の裏にある閉塞感を描いた寓話であると明かしています。"
+ },
+ {
+  "t": "ハッピー・クリスマス",
+  "sub": "（戦争は終わった）",
+  "by": "作詞・作曲：ジョン・レノン、オノ・ヨーコ",
+  "note": "ベトナム戦争への抗議として1969年に世界主要都市の看板などに「WAR IS OVER!」と掲げた平和広告キャンペーンを、毎年人々の耳に届くクリスマス曲として残すために制作され、1971年に米国で発売されました。冒頭に入る小さなささやき声は、ヨーコの娘キョーコとジョンの息子ジュリアンに向けた呼びかけで、当時それぞれ離れて暮らしていた実の子どもたちへの個人的なメッセージが込められています。"
+ },
+ {
+  "t": "そりすべり",
+  "by": "作曲：ルロイ・アンダーソン",
+  "note": "冬の定番曲として知られていますが、作曲が始まったのは1946年7月、避暑地のコネチカット州が記録的な熱波に見舞われていた猛暑の最中でした。約2年をかけて完成し、1948年5月にボストン・ポップス・オーケストラによって初演されています。本来はクリスマス用ではなく冬のそり遊びを描いた作品で、1950年に追加された英語詞にも「クリスマス」の語は登場しませんが、多くのカバーを通じて季節の代表曲となりました。"
+ }
 ];
 
 /* 曲目カード */
+// 数字・英字は途中で折らない／クレジットは人名の途中で折らない
+const nw=t=>t.replace(/[0-9A-Za-z][0-9A-Za-z.,!'’\-]*/g,m=>`<span class="nw">${m}</span>`);
+const cr=t=>t.split(/([：／、])/).map(x=>/^[：／、]$/.test(x)?x:`<span class="nw">${x}</span>`).join('');
 const pl=document.getElementById('plist');
 PROGRAM.forEach((p,i)=>{
   const c=ORN[i%ORN.length], li=document.createElement('li');
-  li.className='pc panel rv'; li.id='p'+(i+1); li.style.setProperty('--c',c);
+  li.className='pc panel rv'+(p.parts?' wide':''); li.id='p'+(i+1); li.style.setProperty('--c',c);
   li.innerHTML=`<div class="num" aria-hidden="true"><svg viewBox="0 0 54 70">
       <defs><radialGradient id="o${i}" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient></defs>
       <circle cx="27" cy="42" r="30" fill="${c}" opacity=".28" style="filter:blur(8px)"/>
@@ -408,9 +481,10 @@ PROGRAM.forEach((p,i)=>{
       <ellipse cx="18.5" cy="32" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(28 18.5 32)"/>
     </svg><span>${i+1}</span></div>
     <h3 class="bp">${p.t}${p.sub?`<small>${p.sub}</small>`:''}</h3>
-    ${p.by?`<p class="by">${p.by}</p>`:''}
+    ${p.by?`<p class="by">${cr(p.by)}</p>`:''}
     ${p.chain?`<ul class="chain">${p.chain.map(s=>`<li>${s}</li>`).join('<li class="ar">›</li>')}</ul>`:''}
-    <div class="note jp-long" ${p.note?'':'hidden'}>${p.note}</div>`;
+    <div class="note jp-long" ${p.note?'':'hidden'}>${nw(p.note)}</div>
+    ${p.parts?`<div class="parts">${p.parts.map((q,k)=>`<div class="part"><h4 class="bp"><i>${k+1}</i><span>${q.t}</span></h4><p class="by">${cr(q.by)}</p><p class="note jp-long">${nw(q.note)}</p></div>`).join('')}</div>`:''}`;
   pl.appendChild(li);
 });
 
