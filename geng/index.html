@@ -450,27 +450,34 @@ Promise.all([load('images/dim.webp?v=3'),load('images/lit.webp?v=4')]).then(([di
 if(!reduce){const a=document.querySelector('.about');a.classList.add('film');
   new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){a.classList.add('on');io.disconnect()}},{threshold:.25}).observe(a)}
 
-/* ---------- 五本の弦：触れると震える ---------- */
+/* ---------- 四本の弦：触れると震える ----------
+   上からヴァイオリンの E5・A4・D4・G3（隣り合う弦は振動数が 3:2 の完全五度）。
+   実際の振動数は速すぎて見えないので、比を保ったまま 1/HZ に遅くしている。
+   振れ幅は低い弦ほど大きく（振動数の平方根に反比例）、余韻は低い弦ほど長い。 */
+const TUNE=[440*1.5,440,440/1.5,440/2.25],HZ=73.3,LOW=TUNE[3];
 document.querySelectorAll('.strings').forEach(cv=>{
-  const cx=cv.getContext('2d'),N=5,S=Array.from({length:N},()=>({a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
-  const yOf=i=>H*(.2+.15*i);
+  const cx=cv.getContext('2d'),N=4,S=TUNE.map(f=>({w:2*Math.PI*f/HZ,amp:10*Math.sqrt(LOW/f),dec:1.1*Math.sqrt(f/LOW),a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
+  const yOf=i=>H*(.2+.2*i);
   function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
   function draw(){
     cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
     const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(179,161,132,0)');g.addColorStop(.18,'rgba(179,161,132,.75)');g.addColorStop(.5,'rgba(243,227,196,1)');g.addColorStop(.82,'rgba(179,161,132,.75)');g.addColorStop(1,'rgba(179,161,132,0)');
     cx.strokeStyle=g;
-    S.forEach((s,i)=>{const y=yOf(i),d=s.a*Math.sin(s.t*(46-i*5));cx.lineWidth=1+i*.35;cx.beginPath();cx.moveTo(0,y);
-      if(Math.abs(d)<.05)cx.lineTo(W,y);else for(let k=1;k<=60;k++){const u=k/60;cx.lineTo(W*u,y+d*(Math.sin(Math.PI*u)+.45*Math.sin(2*Math.PI*u)*(1-2*s.x)+.2*Math.sin(3*Math.PI*u)*Math.cos(s.t*21)))}
+    S.forEach((s,i)=>{const y=yOf(i);cx.lineWidth=.9+i*.45;cx.beginPath();cx.moveTo(0,y);
+      if(!s.a)cx.lineTo(W,y);else{
+        /* はじいた位置 x の三角形を、基音と倍音（2倍・3倍）に分けて重ねる */
+        const c=[1,2,3].map(n=>s.a*2/(n*n*Math.PI*Math.PI*s.x*(1-s.x))*Math.sin(n*Math.PI*s.x)*Math.cos(n*s.w*s.t)*Math.exp(-s.t*s.dec*(n*n-1)*.5));
+        for(let k=1;k<=60;k++){const u=k/60;cx.lineTo(W*u,y+c[0]*Math.sin(Math.PI*u)+c[1]*Math.sin(2*Math.PI*u)+c[2]*Math.sin(3*Math.PI*u))}}
       cx.stroke()});
   }
   function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;let live=false;
-    S.forEach(s=>{s.t+=dt;s.a*=Math.exp(-dt*1.9);if(s.a>.08)live=true;else s.a=0});draw();
+    S.forEach(s=>{s.t+=dt;s.a*=Math.exp(-dt*s.dec);if(s.a>.08)live=true;else s.a=0});draw();
     if(live)requestAnimationFrame(loop);else run=false}
-  function pluck(i,x,a){if(reduce)return;S[i].a=a;S[i].x=x;S[i].t=0;if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
-  cv.addEventListener('pointermove',e=>{const y=e.offsetY;if(py!==null)for(let i=0;i<N;i++){const l=yOf(i);if((py-l)*(y-l)<=0&&py!==y)pluck(i,e.offsetX/W,9)}py=y});
+  function pluck(i,x){if(reduce)return;S[i].a=S[i].amp;S[i].x=Math.min(.85,Math.max(.15,x));S[i].t=0;if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
+  cv.addEventListener('pointermove',e=>{const y=e.offsetY;if(py!==null)for(let i=0;i<N;i++){const l=yOf(i);if((py-l)*(y-l)<=0&&py!==y)pluck(i,e.offsetX/W)}py=y});
   cv.addEventListener('pointerleave',()=>py=null);
-  cv.addEventListener('pointerdown',e=>{let b=0;for(let i=1;i<N;i++)if(Math.abs(yOf(i)-e.offsetY)<Math.abs(yOf(b)-e.offsetY))b=i;pluck(b,e.offsetX/W,11)});
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;for(let i=0;i<N;i++)setTimeout(()=>pluck(i,.3,8),i*130)}if(!e.isIntersecting)seen=false}),{threshold:.8}).observe(cv);
+  cv.addEventListener('pointerdown',e=>{let b=0;for(let i=1;i<N;i++)if(Math.abs(yOf(i)-e.offsetY)<Math.abs(yOf(b)-e.offsetY))b=i;pluck(b,e.offsetX/W)});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;for(let i=0;i<N;i++)setTimeout(()=>pluck(i,.3),i*130)}if(!e.isIntersecting)seen=false}),{threshold:.8}).observe(cv);
   new ResizeObserver(size).observe(cv);size();
 });
 </script>
