@@ -113,7 +113,7 @@ h2::after{transform:scaleX(-1)}
 .note{margin-top:22px}
 .note p+p{margin-top:1em}
 .rest{display:flex;align-items:center;gap:20px;padding:12px 0;font-family:var(--min);font-weight:700;font-size:20px;letter-spacing:.3em;text-indent:.3em;color:var(--bronze);white-space:nowrap}
-.strings{display:block;flex:1 1 0;min-width:0;width:0;height:110px;touch-action:pan-y;cursor:pointer}
+.strings{display:block;flex:1 1 0;min-width:0;width:0;height:58px;touch-action:pan-y;cursor:pointer}
 /* メドレー */
 .tunes{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin-top:12px;
   --staff:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 11px)}
@@ -321,7 +321,7 @@ const PLAYERS=[
    22 = 中央のロゴだけ（コントラバスを使わない曲） */
 
 /* =====================================================================
-   曲目（演奏順。{rest:true} は休憩）
+   曲目（演奏順。{rest:'violin'}・{rest:'bass'} は休憩と、左右の弦の楽器）
    note … 解説文。段落ごとに '…','…' と並べると表示される
    on   … 灯す楽器の番号（室内楽は奏者＋中央のロゴ。コントラバスがある曲は21、ない曲は22。芥川は左下の1本目0以外すべて、モーツァルトはすべて）
    mem  … 奏者名（全員合奏の並びは TUTTI）
@@ -347,10 +347,10 @@ const PIECES=[
   form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
  {by:'ゴルターマン',t:['セレナーデ&ensp;','作品119-2'],orig:'Serenade op. 119-2',
   form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
- {rest:true},
+ {rest:'violin'},
  {by:'芥川 也寸志',t:['弦楽のための','三楽章'],orig:'Triptyque',
   form:'弦楽合奏',on:seq(1,21),mem:TUTTI('松井 陽菜代',['駒込 綾']),note:[]},
- {rest:true},
+ {rest:'bass'},
  {by:'モーツァルト',t:['アダージョと','フーガ'],orig:'Adagio und Fuge K. 546',
   form:'弦楽合奏',on:seq(0,21),mem:TUTTI('駒込 綾'),note:[]},
  {by:'モーツァルト',t:['アイネ・クライネ・','ナハトムジーク'],orig:'Eine kleine Nachtmusik K. 525',
@@ -379,7 +379,7 @@ const Y=[28,17,39,22,11,33,17];
 
 let flip=false;
 PIECES.forEach(p=>{
-  if(p.rest){document.getElementById('pieces').append($('<div class="rest"><canvas class="strings" aria-hidden="true"></canvas><p>休憩</p><canvas class="strings" aria-hidden="true"></canvas></div>'));return}
+  if(p.rest){document.getElementById('pieces').append($(`<div class="rest ${p.rest}"><canvas class="strings" aria-hidden="true"></canvas><p>休憩</p><canvas class="strings" aria-hidden="true"></canvas></div>`));return}
   const el=$(`<article class="piece${flip?' flip':''}">
     <div class="pic"><div class="ring" role="img" aria-label="輪になった弦楽器のうち、この曲の楽器が灯っている"></div></div>
     <div>
@@ -459,24 +459,30 @@ Promise.all([load('images/dim.webp?v=3'),load('images/lit.webp?v=4')]).then(([di
 });
 
 /* ---------- 四本の弦：触れると震える ----------
-   上からヴァイオリンの E5・A4・D4・G3（隣り合う弦は振動数が 3:2 の完全五度）。
-   実際の振動数は速すぎて見えないので、比を保ったまま 1/HZ に遅くしている。
-   振れ幅は低い弦ほど大きく（振動数の平方根に反比例）、余韻は低い弦ほど長い。 */
-const TUNE=[440*1.5,440,440/1.5,440/2.25],HZ=73.3,LOW=TUNE[3];
+   ヴァイオリンは上から E5・A4・D4・G3（隣り合う弦は 3:2 の完全五度）、
+   コントラバスは上から G2・D2・A1・E1（隣り合う弦は 4:3 の完全四度）。
+   振動数は本物と同じ。画面の書き換えより速いので、目の残像（EXP 秒ぶん）を SUB 本の薄い線の重なりで描く。
+   振れ幅は低い弦ほど大きく（振動数の平方根に反比例。両楽器で同じ尺度）、余韻は低い弦ほど長い。
+   弦の間隔 gap は、四本で「休憩」の文字の高さに近くなるようにしている。 */
+const LOW=440/2.25,EXP=1/30,SUB=24,INST={
+  violin:{f:[440*1.5,440,440/1.5,LOW],gap:7,lw:i=>.8+i*.3},
+  bass:{f:[55*16/9,55*4/3,55,55*3/4],gap:10,lw:i=>1.5+i*.4}};
 document.querySelectorAll('.strings').forEach(cv=>{
-  const cx=cv.getContext('2d'),N=4,S=TUNE.map(f=>({w:2*Math.PI*f/HZ,amp:10*Math.sqrt(LOW/f),dec:1.1*Math.sqrt(f/LOW),a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
-  const yOf=i=>H*(.2+.2*i);
+  const I=INST[cv.parentElement.classList.contains('bass')?'bass':'violin'],cx=cv.getContext('2d'),N=4,S=I.f.map(f=>({w:2*Math.PI*f,amp:3.2*Math.sqrt(LOW/f),dec:1.1*Math.sqrt(f/LOW),a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
+  const yOf=i=>H/2+(i-1.5)*I.gap;
   function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
   function draw(){
     cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
     const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(179,161,132,0)');g.addColorStop(.18,'rgba(179,161,132,.75)');g.addColorStop(.5,'rgba(243,227,196,1)');g.addColorStop(.82,'rgba(179,161,132,.75)');g.addColorStop(1,'rgba(179,161,132,0)');
     cx.strokeStyle=g;
-    S.forEach((s,i)=>{const y=yOf(i);cx.lineWidth=.9+i*.45;cx.beginPath();cx.moveTo(0,y);
-      if(!s.a)cx.lineTo(W,y);else{
-        /* はじいた位置 x の三角形を、基音と倍音（2倍・3倍）に分けて重ねる */
-        const c=[1,2,3].map(n=>s.a*2/(n*n*Math.PI*Math.PI*s.x*(1-s.x))*Math.sin(n*Math.PI*s.x)*Math.cos(n*s.w*s.t)*Math.exp(-s.t*s.dec*(n*n-1)*.5));
-        for(let k=1;k<=60;k++){const u=k/60;cx.lineTo(W*u,y+c[0]*Math.sin(Math.PI*u)+c[1]*Math.sin(2*Math.PI*u)+c[2]*Math.sin(3*Math.PI*u))}}
-      cx.stroke()});
+    S.forEach((s,i)=>{const y=yOf(i),m=s.a?SUB:1;cx.lineWidth=I.lw(i);cx.globalAlpha=s.a?.13:1;
+      /* はじいた位置 x の三角形を、基音と倍音（2倍・3倍）に分けて重ねる */
+      const b=s.a?[1,2,3].map(n=>s.a*2/(n*n*Math.PI*Math.PI*s.x*(1-s.x))*Math.sin(n*Math.PI*s.x)*Math.exp(-s.t*s.dec*(n*n-1)*.5)):0;
+      for(let j=0;j<m;j++){cx.beginPath();cx.moveTo(0,y);
+        if(!s.a)cx.lineTo(W,y);else{const t=Math.max(0,s.t-EXP*j/m),c=b.map((v,n)=>v*Math.cos((n+1)*s.w*t));
+          for(let k=1;k<=40;k++){const u=Math.PI*k/40;cx.lineTo(W*k/40,y+c[0]*Math.sin(u)+c[1]*Math.sin(2*u)+c[2]*Math.sin(3*u))}}
+        cx.stroke()}});
+    cx.globalAlpha=1;
   }
   function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;let live=false;
     S.forEach(s=>{s.t+=dt;s.a*=Math.exp(-dt*s.dec);if(s.a>.08)live=true;else s.a=0});draw();
