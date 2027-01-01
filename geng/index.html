@@ -189,8 +189,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:13px;color
   .card p{font-size:13.5px}
   section{scroll-margin-top:16px}
   .piece{scroll-margin-top:12px}
-  .nav .bar{padding:0 8px;gap:0;justify-content:space-between}
-  .nav .bar a.home{display:none}
+  .nav .bar{padding:0 8px 0 20px;gap:0}   /* 左端と右端を本文の幅にそろえる */
+  .nav .bar a{padding:0 min(9px,2.3vw);font-size:14px;letter-spacing:.04em}
+  .nav .bar a.home{padding:0;font-size:15px;opacity:1;visibility:visible}
+  .nav button{min-width:44px;padding:0 12px}
   .toc{grid-template-columns:1fr;padding:0 20px 24px}
 }
 @media (max-width:400px){.mem{column-gap:12px}.mem dt{font-size:12px;line-height:2.4}.mem dd{margin-right:-1em}.mem dd .k{margin-right:.8em}.piece h3{font-size:min(25px,7vw);letter-spacing:0}}
