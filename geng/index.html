@@ -57,6 +57,26 @@ button{font:inherit;color:inherit}
 .when{margin-top:14px;font-size:clamp(14px,2.6vw,17px);letter-spacing:.05em;line-height:1.8}
 .when .k{margin:0 .5em}
 
+/* ---------- 上に固定のメニュー ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.nav.solid,.nav.open{background:rgba(13,13,12,.95);border-color:var(--line)}
+.nav.open{background:var(--bg)}
+.nav .bar{display:flex;align-items:center;justify-content:flex-end;gap:4px;height:48px;max-width:1120px;margin:0 auto;padding:0 12px}
+.nav a{text-decoration:none}
+.nav .bar a,.nav button{display:flex;align-items:center;height:48px;padding:0 12px;font-family:var(--min);font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+.nav .bar a.home{margin-right:auto;color:var(--champ);opacity:0;visibility:hidden;transition:opacity .4s}
+.nav.solid .bar a.home{opacity:1;visibility:visible}
+.nav .bar a[aria-current]{color:var(--champ);box-shadow:inset 0 -2px var(--champ)}
+.nav button{gap:8px;background:none;border:0;cursor:pointer;color:var(--champ)}
+.nav button i{width:16px;height:11px;background:linear-gradient(currentColor,currentColor) 0 0/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.toc{max-width:1120px;margin:0 auto;padding:8px 24px 28px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:2fr 1fr;gap:0 56px}
+.toc[hidden]{display:none}
+.toc .h{display:block;margin-top:14px;padding:6px 0;font-family:var(--min);font-weight:800;font-size:19px;letter-spacing:.08em;color:var(--champ);border-bottom:1px solid var(--line)}
+.toc ul a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .9em;padding:7px 0;line-height:1.5;font-size:15px}
+.toc ul small{font-size:12px;color:var(--mute)}
+.toc a:hover,.nav .bar a:hover{color:var(--champ)}
+.part{scroll-margin-top:72px}
+
 /* ---------- 見出し ---------- */
 section{padding:72px 0 88px;position:relative}
 h2{font-family:var(--min);font-weight:800;font-size:clamp(30px,6.4vw,50px);letter-spacing:.08em;line-height:1.3;color:var(--champ)}
@@ -157,6 +177,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:13px;color
   .card{grid-template-columns:112px 1fr;gap:4px 16px}
   .card h4{font-size:20px;letter-spacing:.04em}
   .card p{font-size:13.5px}
+  section{scroll-margin-top:16px}
+  .piece{scroll-margin-top:12px}
+  .nav .bar{padding:0 8px;gap:0;justify-content:space-between}
+  .nav .bar a.home{display:none}
+  .toc{grid-template-columns:1fr;padding:0 20px 24px}
 }
 @media (max-width:400px){.mem{column-gap:12px}.mem dt{font-size:12px;line-height:2.4}.mem dd{margin-right:-1em}.mem dd .k{margin-right:.8em}.piece h3{font-size:min(25px,7vw);letter-spacing:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -165,7 +190,19 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:13px;color
 <body>
 <div class="score" aria-hidden="true"></div>
 
-<header class="hero">
+<nav class="nav" aria-label="ページ内メニュー">
+  <div class="bar">
+    <a class="home" href="#top">弦-GENG-</a>
+    <a href="#program">曲目</a><a href="#players">出演</a><a href="#info">公演情報</a>
+    <button type="button" aria-expanded="false" aria-controls="toc"><i aria-hidden="true"></i>目次</button>
+  </div>
+  <div class="toc" id="toc" hidden>
+    <div><a class="h" href="#program">曲目</a><ul id="toc-pieces"></ul></div>
+    <div><a class="h" href="#players">出演</a><ul id="toc-parts"><li><a href="#players">音楽監督</a></li></ul><a class="h" href="#info">公演情報</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="ring" id="cover" role="img" aria-label="弦-GENG- のロゴを、弦楽器が輪になって囲んでいる"></div>
   <h1><b>弦-GENG-</b><span class="s"><span class="k">山形大学弦楽器専攻</span><span class="k">在校生・卒業生有志による演奏会</span></span></h1>
   <p class="when"><span class="k">2027年1月10日（日）14:00開演</span><span class="k">山形県郷土館「文翔館」議場ホール</span></p>
@@ -329,18 +366,33 @@ PIECES.forEach(p=>{
     ${p.tunes?`<ol class="tunes" style="list-style:none;padding-left:0;margin-bottom:0">${p.tunes.map(([t,c],i)=>`<li style="--y:${Y[i]}px"><span>${ks(t.split('|'))}</span><small>${c}</small></li>`).join('')}</ol>`:''}
   </article>`);
   document.getElementById('pieces').append(el);
+  el.id='piece-'+document.querySelectorAll('.piece').length;
+  document.getElementById('toc-pieces').append($(`<li><a href="#${el.id}"><span>${ks(p.t)}</span><small>${p.by}</small></a></li>`));
   el.querySelector('.ring').dataset.on=p.on.join();flip=!flip;
 });
 document.getElementById('cover').dataset.on=seq(0,21).join();
 
-PART.forEach(([l])=>{
+PART.forEach(([l],n)=>{
   const s=$(`<div class="part"><h3>${l}</h3><ul class="cards"></ul></div>`);
   PLAYERS.filter(p=>p.part===l).forEach(p=>s.lastChild.append($(`<li class="card">
     ${p.photo?`<img class="ph" src="${p.photo}" alt="${p.name}" width="400" height="500" loading="lazy">`:'<div class="ph tmp"><span class="k">プロフィール</span><span class="k">写真</span></div>'}
     <h4>${p.name}</h4>
     <p class="long${p.bio?'':' tmp'}">${p.bio||DUMMY}</p></li>`)));
-  document.getElementById('cast').append(s);
+  s.id='part-'+(n+1);document.getElementById('cast').append(s);
+  document.getElementById('toc-parts').append($(`<li><a href="#${s.id}">${l}</a></li>`));
 });
+
+/* ---------- 上に固定のメニュー ---------- */
+{const nav=document.querySelector('.nav'),btn=nav.querySelector('button'),toc=document.getElementById('toc');
+  const open=v=>{toc.hidden=!v;nav.classList.toggle('open',v);btn.setAttribute('aria-expanded',v)};
+  btn.addEventListener('click',()=>open(toc.hidden));
+  toc.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+  nav.querySelector('.bar').addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toc.hidden){open(false);btn.focus()}});
+  new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px',threshold:.15}).observe(document.querySelector('.hero'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.querySelector(`.bar a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-35% 0px -64% 0px'});
+  ['program','players','info'].forEach(i=>io.observe(document.getElementById(i)))}
 
 /* ---------- 楽器の輪：演奏する楽器だけが順に灯る ---------- */
 const ATLAS=[[851,781,241,379,363,898],[716,1271,315,345,226,827],[300,1642,393,295,116,747],[424,2196,421,184,60,667],[0,2196,422,185,58,483],[1075,1642,391,282,117,293],[1033,1271,325,326,230,169],[443,1271,271,346,350,81],[1253,781,192,372,492,27],[1094,781,157,373,647,12],[0,1271,187,369,768,30],[189,1271,252,348,839,83],[0,1642,298,319,908,170],[695,1642,378,294,995,239],[0,1963,434,231,1011,414],[875,1963,436,204,1040,609],[436,1963,437,228,1016,778],[346,781,503,481,968,873],[0,781,344,488,886,1019],[744,0,279,561,669,1015],[1025,0,278,519,427,1021],[0,0,742,779,392,296],[0,2383,677,705,422,326],[679,2383,445,836,548,315]];
