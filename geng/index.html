@@ -179,6 +179,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:13px;color
   .fly{max-width:240px}
 }
 @media (max-width:560px){
+  .hero{min-height:0;padding:88px 16px 60px}   /* 紹介文の前と「曲目」の前の余白をそろえる */
   .wrap{padding:0 20px}
   section{padding:52px 0 64px}
   .card{grid-template-columns:112px 1fr;gap:4px 16px}
@@ -415,7 +416,7 @@ PART.forEach(([l],n)=>{
   nav.querySelector('.bar').addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
   document.addEventListener('click',e=>{if(!nav.contains(e.target))open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toc.hidden){open(false);btn.focus()}});
-  new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-60px 0px 0px 0px',threshold:.15}).observe(document.querySelector('.hero'));
+  new IntersectionObserver(([e])=>nav.classList.toggle('solid',e.boundingClientRect.top<60),{rootMargin:'-60px 0px 0px 0px',threshold:[0,1]}).observe(document.querySelector('.hero h1'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.querySelector(`.bar a[href="#${e.target.id}"]`);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-35% 0px -64% 0px'});
   ['program','players','info'].forEach(i=>io.observe(document.getElementById(i)))}
 
