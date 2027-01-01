@@ -321,7 +321,7 @@ const PLAYERS=[
    22 = 中央のロゴだけ（コントラバスを使わない曲） */
 
 /* =====================================================================
-   曲目（演奏順。{rest:'violin'}・{rest:'bass'} は休憩と、左右の弦の楽器）
+   曲目（演奏順。{rest:[左,右]} は休憩と、左右の弦の楽器）
    note … 解説文。段落ごとに '…','…' と並べると表示される
    on   … 灯す楽器の番号（室内楽は奏者＋中央のロゴ。コントラバスがある曲は21、ない曲は22。芥川は左下の1本目0以外すべて、モーツァルトはすべて）
    mem  … 奏者名（全員合奏の並びは TUTTI）
@@ -347,10 +347,10 @@ const PIECES=[
   form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
  {by:'ゴルターマン',t:['セレナーデ&ensp;','作品119-2'],orig:'Serenade op. 119-2',
   form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
- {rest:'violin'},
+ {rest:['violin','viola']},
  {by:'芥川 也寸志',t:['弦楽のための','三楽章'],orig:'Triptyque',
   form:'弦楽合奏',on:seq(1,21),mem:TUTTI('松井 陽菜代',['駒込 綾']),note:[]},
- {rest:'bass'},
+ {rest:['cello','bass']},
  {by:'モーツァルト',t:['アダージョと','フーガ'],orig:'Adagio und Fuge K. 546',
   form:'弦楽合奏',on:seq(0,21),mem:TUTTI('駒込 綾'),note:[]},
  {by:'モーツァルト',t:['アイネ・クライネ・','ナハトムジーク'],orig:'Eine kleine Nachtmusik K. 525',
@@ -379,7 +379,7 @@ const Y=[28,17,39,22,11,33,17];
 
 let flip=false;
 PIECES.forEach(p=>{
-  if(p.rest){document.getElementById('pieces').append($(`<div class="rest ${p.rest}"><canvas class="strings" aria-hidden="true"></canvas><p>休憩</p><canvas class="strings" aria-hidden="true"></canvas></div>`));return}
+  if(p.rest){document.getElementById('pieces').append($(`<div class="rest"><canvas class="strings" data-inst="${p.rest[0]}" aria-hidden="true"></canvas><p>休憩</p><canvas class="strings" data-inst="${p.rest[1]}" aria-hidden="true"></canvas></div>`));return}
   const el=$(`<article class="piece${flip?' flip':''}">
     <div class="pic"><div class="ring" role="img" aria-label="輪になった弦楽器のうち、この曲の楽器が灯っている"></div></div>
     <div>
@@ -459,16 +459,18 @@ Promise.all([load('images/dim.webp?v=3'),load('images/lit.webp?v=4')]).then(([di
 });
 
 /* ---------- 四本の弦：触れると震える ----------
-   ヴァイオリンは上から E5・A4・D4・G3（隣り合う弦は 3:2 の完全五度）、
-   コントラバスは上から G2・D2・A1・E1（隣り合う弦は 4:3 の完全四度）。
+   上の弦から、ヴァイオリン E5・A4・D4・G3、ヴィオラ A4・D4・G3・C3、チェロ A3・D3・G2・C2（隣り合う弦は 3:2 の完全五度）、
+   コントラバス G2・D2・A1・E1（隣り合う弦は 4:3 の完全四度）。
    振動数は本物と同じ。画面の書き換えより速いので、目の残像（EXP 秒ぶん）を SUB 本の薄い線の重なりで描く。
-   振れ幅は低い弦ほど大きく（振動数の平方根に反比例。両楽器で同じ尺度）、余韻は低い弦ほど長い。
+   振れ幅は低い弦ほど大きく（振動数の平方根に反比例。四つの楽器で同じ尺度）、余韻は低い弦ほど長い。
    弦の間隔 gap は、四本で「休憩」の文字の高さに近くなるようにしている。 */
-const LOW=440/2.25,EXP=1/30,SUB=24,INST={
-  violin:{f:[440*1.5,440,440/1.5,LOW],gap:7,lw:i=>.8+i*.3},
+const LOW=440/2.25,EXP=1/30,SUB=24,fifths=a=>[a,a/1.5,a/2.25,a/3.375],INST={
+  violin:{f:fifths(660),gap:7,lw:i=>.8+i*.3},
+  viola:{f:fifths(440),gap:8,lw:i=>1+i*.33},
+  cello:{f:fifths(220),gap:9,lw:i=>1.25+i*.37},
   bass:{f:[55*16/9,55*4/3,55,55*3/4],gap:10,lw:i=>1.5+i*.4}};
 document.querySelectorAll('.strings').forEach(cv=>{
-  const I=INST[cv.parentElement.classList.contains('bass')?'bass':'violin'],cx=cv.getContext('2d'),N=4,S=I.f.map(f=>({w:2*Math.PI*f,amp:3.2*Math.sqrt(LOW/f),dec:1.1*Math.sqrt(f/LOW),a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
+  const I=INST[cv.dataset.inst],cx=cv.getContext('2d'),N=4,S=I.f.map(f=>({w:2*Math.PI*f,amp:3.2*Math.sqrt(LOW/f),dec:1.1*Math.sqrt(f/LOW),a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
   const yOf=i=>H/2+(i-1.5)*I.gap;
   function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
   function draw(){
