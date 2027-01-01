@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>弦-GENG- ｜プログラム｜山形大学弦楽器専攻在校生・卒業生有志による演奏会</title>
+<meta name="description" content="2027年1月10日（日）山形県郷土館「文翔館」議場ホール。山形大学弦楽器専攻在校生・卒業生有志による演奏会「弦-GENG-」のプログラムです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0d0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="弦-GENG- ｜プログラム">
+<meta property="og:description" content="2027.1.10 SUN 14:00　山形県郷土館「文翔館」議場ホール">
+<meta property="og:image" content="https://morioninc.github.io/morion-presents/geng/images/og.jpg">
+<meta property="og:url" content="https://morioninc.github.io/morion-presents/geng/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://morioninc.github.io/morion-presents/geng/">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" as="image" href="images/dim.webp?v=3">
+<link rel="preload" as="image" href="images/lit.webp?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0c; --panel:#171512; --ink:#f4eee3; --mute:#b5ab9b; --bronze:#b3a184; --champ:#f3e3c4; --wood:#c8692b;
+  --line:rgba(179,161,132,.32);
+  --min:"Shippori Mincho B1","Hiragino Mincho ProN",serif; --go:"BIZ UDPGothic","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--go);font-size:15px;line-height:1.95;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+main{overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit}
+.k{display:inline-block}                       /* 語のまとまり（途中で折らない） */
+.long{text-align:justify;line-break:strict}
+:focus-visible{outline:2px solid var(--champ);outline-offset:4px;border-radius:4px}
+/* 背景：チラシと同じ楽譜を暗く沈め、画面に固定して敷く */
+.score{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background:url(images/score-bg.webp?v=2) 58% 50%/cover no-repeat}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- 表紙 ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px 16px 40px;overflow:hidden}
+.ring{position:relative;display:block;aspect-ratio:1502/1588;width:100%}
+.ring canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .ring{width:min(100%,680px,calc((100svh - 250px)*.946));min-width:min(100%,320px)}
+.hero h1{margin-top:6px;font-family:var(--min);font-weight:700;line-height:1.6}
+.hero h1 b{display:block;font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:.06em;line-height:1.3;color:var(--champ)}
+.hero h1 span.s{display:block;font-size:clamp(15px,3.1vw,22px);color:var(--bronze);letter-spacing:.04em}
+.when{margin-top:14px;font-size:clamp(14px,2.6vw,17px);letter-spacing:.05em;line-height:1.8}
+.when .k{margin:0 .5em}
+
+/* ---------- 見出し ---------- */
+section{padding:72px 0 88px;position:relative}
+h2{font-family:var(--min);font-weight:800;font-size:clamp(30px,6.4vw,50px);letter-spacing:.08em;line-height:1.3;color:var(--champ)}
+
+/* ---------- はじめに ---------- */
+.about{text-align:center;max-width:780px;margin:0 auto;padding:8px 0}
+.about p{font-family:var(--min);font-weight:500;font-size:clamp(14.5px,1.5vw,17px);line-height:2.1;letter-spacing:.08em;color:var(--champ);text-wrap:balance}
+.about .l{display:block}   /* k の切れ目は幅が足りないときだけ折る */
+.about p+p{margin-top:1.1em}
+@media (max-width:430px){.about{margin:0 -8px}.about p{font-size:min(14.5px,calc((100vw - 28px)/22.4));letter-spacing:0}}
+.about.film p{opacity:0;filter:blur(8px);transition:opacity 2.4s ease,filter 2.4s ease}
+.about.film p:nth-of-type(2){transition-delay:1.3s}
+.about.film p:nth-of-type(3){transition-delay:2.6s}
+.about.film.on p{opacity:1;filter:none}
+
+/* ---------- 曲目 ---------- */
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:center;padding:64px 0}
+.piece+.piece{border-top:1px solid var(--line)}
+#program{padding-bottom:40px}
+#program .piece:last-child{padding-bottom:0}   /* 「出演」の前を空けすぎない */
+.piece.flip .pic{order:1}
+.piece .tunes{order:2}
+.pic{max-width:500px;width:100%;margin:0 auto}
+.by{font-family:var(--min);font-weight:700;font-size:18px;color:var(--bronze);letter-spacing:.06em}
+.piece h3{font-family:var(--min);font-weight:800;font-size:clamp(25px,3.3vw,38px);line-height:1.4;letter-spacing:.02em;margin-top:4px}
+.orig{color:var(--mute);font-size:14px;margin-top:6px;line-height:1.7}
+.form{margin-top:22px;font-family:var(--min);font-weight:700;font-size:17px;color:var(--champ)}
+.mem{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px}
+.mem dt{color:var(--bronze);font-size:13px;line-height:2.25}
+.mem dd .k{margin-right:1.2em}
+.note{margin-top:22px}
+.note p+p{margin-top:1em}
+.rest{display:flex;align-items:center;gap:20px;padding:12px 0;font-family:var(--min);font-weight:700;font-size:20px;letter-spacing:.3em;text-indent:.3em;color:var(--bronze);white-space:nowrap}
+.strings{display:block;flex:1 1 0;min-width:0;width:0;height:110px;touch-action:pan-y;cursor:pointer}
+/* メドレー */
+.tunes{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin-top:12px;
+  --staff:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 11px)}
+.tunes::before{content:"";position:absolute;left:0;right:0;top:0;height:45px;background:var(--staff)}
+.tunes li{position:relative;text-align:center;padding:58px 4px 0;font-family:var(--min);font-weight:700;font-size:15px;line-height:1.5}
+.tunes li::before{content:"";position:absolute;left:50%;top:var(--y);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff3dc,#b89f77);box-shadow:0 0 0 5px #15110b,0 0 22px rgba(243,227,196,.35)}
+.tunes small{display:block;font-family:var(--go);font-weight:400;font-size:12px;color:var(--mute)}
+
+/* ---------- 音楽監督 ---------- */
+.md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.md img{border-radius:14px;width:100%}
+.role{font-family:var(--min);font-weight:700;color:var(--bronze);font-size:17px;letter-spacing:.1em}
+.md h3{font-family:var(--min);font-weight:800;font-size:clamp(32px,5vw,46px);letter-spacing:.12em;line-height:1.35}
+.md .bio{margin-top:20px;text-align:left;word-break:auto-phrase}
+
+/* ---------- 出演者 ---------- */
+.part{margin-top:48px}
+.part>h3{font-family:var(--min);font-weight:700;font-size:20px;color:var(--bronze);letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px;margin-top:28px}
+.card{display:grid;grid-template-columns:160px 1fr;grid-template-rows:auto 1fr;gap:6px 24px;align-items:start}
+.ph{grid-row:1/3;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.ph.tmp{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--bronze);background:var(--panel);color:var(--mute);font-size:13px;line-height:1.7}
+.card h4{margin:0;font-family:var(--min);font-weight:800;font-size:23px;letter-spacing:.08em;line-height:1.5}
+.card p{font-size:14px;line-height:1.9;white-space:pre-line}
+.note.tmp{border:1px dashed var(--bronze);border-radius:8px;padding:18px 20px;min-height:150px;color:var(--mute)}
+.card p.tmp{color:var(--mute)}
+
+/* ---------- 公演情報 ---------- */
+.info{display:grid;grid-template-columns:1fr minmax(200px,300px);gap:40px 64px;align-items:start;margin-top:32px}
+.day{font-family:var(--min);font-weight:800;line-height:1.1;font-size:clamp(56px,13vw,104px)}
+.day small{font-size:.26em;font-weight:700;letter-spacing:.04em}
+.times{display:flex;flex-wrap:wrap;gap:4px 26px;margin:16px 0 26px;line-height:1.5;font-size:15px;color:var(--mute)}
+.times b{display:block;font-family:var(--min);font-size:28px;color:var(--ink);font-weight:700;line-height:1.4}
+.hall{font-family:var(--min);font-weight:800;font-size:clamp(20px,3.6vw,29px);line-height:1.5}
+.info p.sub{color:var(--mute);font-size:14px;line-height:1.85}
+.org{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:28px;font-size:14px;line-height:1.8}
+.org dt{color:var(--bronze)}
+.caution{margin-top:24px;font-size:13px;color:var(--mute);line-height:1.8}
+.caution li{padding-left:1.2em;text-indent:-1.2em}
+.caution .k{text-indent:0}
+.caution li::before{content:"※";display:inline-block;width:1.2em;text-indent:0}
+.fly{display:block}
+.fly img{border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+
+footer{border-top:1px solid var(--line);padding:44px 0 56px;font-size:13px;color:var(--mute);text-align:center}
+
+@media (max-width:820px){
+  .piece{grid-template-columns:1fr;padding:48px 0 56px}
+  .piece.flip .pic{order:0}
+  .pic{max-width:420px}
+  .tunes{grid-template-columns:1fr;padding:0}
+  .tunes::before{top:0;bottom:0;right:auto;width:45px;height:auto;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 11px)}
+  .tunes li{text-align:left;padding:9px 0 9px 66px;display:flex;flex-wrap:wrap;gap:0 .8em;align-items:baseline;font-size:16px}
+  .tunes li::before{left:var(--y);top:50%}
+  .md,.info{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .md img{max-width:546px}
+  .fly{max-width:240px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  section{padding:52px 0 64px}
+  .card{grid-template-columns:112px 1fr;gap:4px 16px}
+  .card h4{font-size:20px;letter-spacing:.04em}
+  .card p{font-size:13.5px}
+}
+@media (max-width:400px){.mem{column-gap:12px}.mem dt{font-size:12px;line-height:2.4}.mem dd{margin-right:-1em}.mem dd .k{margin-right:.8em}.piece h3{font-size:min(25px,7vw);letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="score" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="ring" id="cover" role="img" aria-label="弦-GENG- のロゴを、弦楽器が輪になって囲んでいる"></div>
+  <h1><b>弦-GENG-</b><span class="s"><span class="k">山形大学弦楽器専攻</span><span class="k">在校生・卒業生有志による演奏会</span></span></h1>
+  <p class="when"><span class="k">2027年1月10日（日）14:00開演</span><span class="k">山形県郷土館「文翔館」議場ホール</span></p>
+</header>
+
+<main>
+<section>
+  <div class="wrap"><div class="about">
+    <p><span class="l"><span class="k">山形大学における、所謂「音楽科」の歴史は、</span></span><span class="l"><span class="k">1953年、教育学部特別教科教員養成課程に</span></span><span class="l"><span class="k">「音楽」が増設されたことに端を発した。</span></span></p>
+    <p><span class="l"><span class="k">それから約74年、在校生・卒業生の活躍は、</span><span class="k">学校教員、演奏家、オケマンなど多岐にわたる。</span></span></p>
+    <p><span class="l"><span class="k">本演奏会「弦-GENG-」は、</span></span><span class="l"><span class="k">山形大学でヴァイオリン、ヴィオラ、</span><span class="k">チェロ、コントラバスの、</span></span><span class="l"><span class="k">とりわけ「弦楽器」を専攻した卒業生と、</span><span class="k">まさに今、専攻している在校生の有志により、</span></span><span class="l"><span class="k">世代の垣根を超えた演奏を披露する。</span></span></p>
+  </div></div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <h2>曲目</h2>
+    <div id="pieces"></div>
+  </div>
+</section>
+
+<section id="players">
+  <div class="wrap">
+    <h2 style="margin-bottom:36px">出演</h2>
+    <div class="md">
+      <img src="images/tsukano.jpg?v=2" alt="チェロを構える塚野 淳一" width="546" height="364" loading="lazy">
+      <div>
+        <p class="role">音楽監督</p>
+        <h3>塚野 淳一</h3>
+        <div class="bio long">
+          <p>福島県出身。<span class="k">県立福島高校を</span>経て<span class="k">山形大学</span><span class="k">教育学部</span><span class="k">特設音楽科に</span><span class="k">入学。</span><span class="k">1976年</span><span class="k">卒業と同時に</span><span class="k">専攻科に</span>進みさらに<span class="k">研鑽を</span>積む。<span class="k">1978年より</span>東北では<span class="k">数少ない</span><span class="k">フリーの</span><span class="k">チェロ奏者として</span><span class="k">室内楽を中心に</span><span class="k">演奏活動を</span><span class="k">展開するほか、</span><span class="k">指揮者としても</span><span class="k">活動している。</span>これまでチェロを<span class="k">黒沼 俊夫、</span><span class="k">ダニール・シャフラン、</span>指揮を<span class="k">前田 幸市朗、</span><span class="k">室内楽を</span><span class="k">ゲルハルト・ボッセ、</span><span class="k">アマデウス・ウェーバージンケの</span><span class="k">各氏に</span><span class="k">師事。</span></p>
+          <p>現在、チェロだけの<span class="k">合奏団</span><span class="k">“Ensemble Gauche”の</span><span class="k">音楽監督を</span><span class="k">はじめ、</span><span class="k">アンサンブル“Ｆ”団員。</span><span class="k">「杜の弦楽四重奏団」</span><span class="k">チェロ奏者。</span>また、<span class="k">日本音楽家ユニオン</span><span class="k">東北地方本部</span><span class="k">代表運営委員、</span><span class="k">全国本部</span><span class="k">運営委員を</span><span class="k">歴任。</span></p>
+          <p>1992、94、96、98、99、<span class="k">2002年に</span><span class="k">リサイタルを</span><span class="k">開催。</span></p>
+        </div>
+      </div>
+    </div>
+    <div id="cast"></div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>公演情報</h2>
+    <div class="info">
+      <div>
+        <p class="day"><small>2027年</small><br>1/10<small>（日）</small></p>
+        <p class="times"><span class="k">開場<b>13:30</b></span><span class="k">開演<b>14:00</b></span><span class="k">終演<b>16:00</b></span></p>
+        <p class="hall"><span class="k">山形県郷土館「文翔館」</span><span class="k">議場ホール</span></p>
+        <p class="sub"><span class="k">〒990-0047</span> <span class="k">山形県山形市旅籠町三丁目4-51</span></p>
+        <p class="sub"><span class="k">路線バス「山形市役所前」徒歩1分</span><br><span class="k">べにちゃんバス「市役所南口」徒歩5分</span></p>
+        <dl class="org">
+          <dt>主催</dt><dd>「GENG」実行委員会</dd>
+          <dt>後援</dt><dd><span class="k">山形大学教育学部</span><span class="k">中学校教員養成コース</span><span class="k">音楽科教育プログラム</span></dd>
+        </dl>
+        <ul class="caution">
+          <li>未就学児の入場はできません。</li>
+          <li><span class="k">やむを得ない事情により</span><span class="k">出演者・曲目等が</span><span class="k">変更になる場合がございます。</span></li>
+        </ul>
+      </div>
+      <a class="fly" href="https://morionticket.com/products/01-10-geng" target="_blank" rel="noopener"><img src="images/flyer.jpg" alt="弦-GENG- のチラシ（杜音チケットの公演ページへ）" width="760" height="1075" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>制作　杜音株式会社　Morion Inc.</p>
+</div></footer>
+
+<script>
+/* =====================================================================
+   出演者（並びはチラシと同じ五十音順）
+   photo … 'images/ファイル名'（縦長4:5に切り出して表示）
+   bio   … プロフィール文（改行は \n）
+   空のあいだは仮の枠と仮の文章を表示する
+   ===================================================================== */
+const NOTE_DUMMY='ここに曲目解説文が入ります。';   // note が空の曲に出る仮の文
+const DUMMY='ここにプロフィール文が入ります。';
+const PLAYERS=[
+ {part:'ヴァイオリン',name:'天野 亮子',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'江川 愛水',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'菊地 彩花',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'黒瀧 英一郎',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'小林 梨絵',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'駒込 綾',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'髙橋 茉莉奈',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'蛸井 美羽鳥',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'中野 恵子',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'平海 瞬',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'松井 陽菜代',photo:'',bio:''},
+ {part:'ヴァイオリン',name:'大和 香名子',photo:'',bio:''},
+ {part:'ヴィオラ',name:'齋藤 恭太',photo:'',bio:''},
+ {part:'ヴィオラ',name:'羽川 涼子',photo:'',bio:''},
+ {part:'ヴィオラ',name:'平山 燎',photo:'',bio:''},
+ {part:'ヴィオラ',name:'三浦 奈々',photo:'',bio:''},
+ {part:'チェロ',name:'佐々木 杜洋',photo:'',bio:''},
+ {part:'チェロ',name:'菅原 寛文',photo:'',bio:''},
+ {part:'チェロ',name:'山本 純',photo:'',bio:''},
+ {part:'コントラバス',name:'髙梨 佑之介',photo:'',bio:''},
+];
+/* 輪の中の楽器の番号（左下から時計回り）
+   0 = 1本目（空席）、1〜7 = 1stヴァイオリン五十音順、8〜12 = 2ndヴァイオリン五十音順、13〜16 = ヴィオラ、
+   17 = 塚野 淳一、18 = 佐々木、19 = 菅原、20 = 山本、21 = 中央のロゴとコントラバス（髙梨）、
+   22 = 中央のロゴだけ（コントラバスを使わない曲） */
+
+/* =====================================================================
+   曲目（演奏順。{rest:true} は休憩）
+   note … 解説文。段落ごとに '…','…' と並べると表示される
+   on   … 灯す楽器の番号（室内楽は奏者＋中央のロゴ。コントラバスがある曲は21、ない曲は22。芥川は左下の1本目0以外すべて、モーツァルトはすべて）
+   mem  … 奏者名（全員合奏の並びは TUTTI）
+   ===================================================================== */
+const seq=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
+const TUTTI=(master,no=[])=>[   // コンサートマスターは1stの欄に重ねて載せない。先頭：2nd＝髙橋、ヴィオラ＝三浦。以降は五十音順
+ ['指揮',['塚野 淳一']],
+ ['コンサートマスター',[master]],
+ ['1stヴァイオリン',['天野 亮子','江川 愛水','菊地 彩花','小林 梨絵','駒込 綾','中野 恵子','松井 陽菜代'].filter(n=>n!==master&&!no.includes(n))],
+ ['2ndヴァイオリン',['髙橋 茉莉奈','黒瀧 英一郎','蛸井 美羽鳥','平海 瞬','大和 香名子']],
+ ['ヴィオラ',['三浦 奈々','齋藤 恭太','羽川 涼子','平山 燎']],
+ ['チェロ',['佐々木 杜洋','菅原 寛文','山本 純']],
+ ['コントラバス',['髙梨 佑之介']]];
+const PIECES=[
+ {by:'シュテファン・コンツ',t:['ア・ニュー・','サティースファクション'],orig:'A New Satiesfaction　(feat. Gymnopédie No. 1)',
+  form:'弦楽四重奏',on:[7,9,16,18,22],mem:[['ヴァイオリン',['髙橋 茉莉奈','松井 陽菜代']],['ヴィオラ',['三浦 奈々']],['チェロ',['佐々木 杜洋']]],note:[]},
+ {by:'久石 譲',t:['オリエンタル・','ウィンド'],orig:'Oriental Wind　編曲 松野 秀映',
+  form:'弦楽六重奏',on:[2,3,11,18,19,21],mem:[['ヴァイオリン',['菊地 彩花','平海 瞬','江川 愛水']],['チェロ',['佐々木 杜洋','菅原 寛文']],['コントラバス',['髙梨 佑之介']]],note:[]},
+ {by:'松野 秀映',t:['クラシック・','メドレー'],orig:'',
+  form:'弦楽六重奏',on:[2,3,11,18,19,21],mem:[['ヴァイオリン',['菊地 彩花','平海 瞬','江川 愛水']],['チェロ',['佐々木 杜洋','菅原 寛文']],['コントラバス',['髙梨 佑之介']]],note:[],
+  tunes:[['こうもり序曲','J. シュトラウス'],['愛の挨拶','エルガー'],['運命','ベートーヴェン'],['月光','ベートーヴェン'],['愛の夢','リスト'],['月の光','ドビュッシー'],['ゴリウォーグの|ケークウォーク','ドビュッシー']]},
+ {by:'塚野 淳一',t:['4本のチェロのための','「今様」'],orig:'',
+  form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
+ {by:'ゴルターマン',t:['セレナーデ&ensp;','作品119-2'],orig:'Serenade op. 119-2',
+  form:'チェロ四重奏',on:[17,18,19,20,22],mem:[['チェロ',['塚野 淳一','山本 純','佐々木 杜洋','菅原 寛文']]],note:[]},
+ {rest:true},
+ {by:'芥川 也寸志',t:['弦楽のための','三楽章'],orig:'Triptyque',
+  form:'弦楽合奏',on:seq(1,21),mem:TUTTI('松井 陽菜代',['駒込 綾']),note:[]},
+ {rest:true},
+ {by:'モーツァルト',t:['アダージョと','フーガ'],orig:'Adagio und Fuge K. 546',
+  form:'弦楽合奏',on:seq(0,21),mem:TUTTI('駒込 綾'),note:[]},
+ {by:'モーツァルト',t:['アイネ・クライネ・','ナハトムジーク'],orig:'Eine kleine Nachtmusik K. 525',
+  form:'弦楽合奏',on:seq(0,21),mem:TUTTI('駒込 綾'),note:[]},
+];
+
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const ks=a=>a.map(s=>`<span class="k">${s}</span>`).join('');
+const PART=[['ヴァイオリン'],['ヴィオラ'],['チェロ'],['コントラバス']];
+const Y=[28,17,39,22,11,33,17];
+
+let flip=false;
+PIECES.forEach(p=>{
+  if(p.rest){document.getElementById('pieces').append($('<div class="rest"><canvas class="strings" aria-hidden="true"></canvas><p>休憩</p><canvas class="strings" aria-hidden="true"></canvas></div>'));return}
+  const el=$(`<article class="piece${flip?' flip':''}">
+    <div class="pic"><div class="ring" role="img" aria-label="輪になった弦楽器のうち、この曲の楽器が灯っている"></div></div>
+    <div>
+      <p class="by">${p.by}</p>
+      <h3>${ks(p.t)}</h3>
+      ${p.orig?`<p class="orig">${p.orig.split('　').map(s=>`<span class="k" style="margin-right:1em">${s}</span>`).join('')}</p>`:''}
+      <p class="form">${ks(p.form.split('　')).replace('</span><','</span>　<')}</p>
+      <dl class="mem">${p.mem.map(([l,m])=>`<dt>${l}</dt><dd>${ks(m)}</dd>`).join('')}</dl>
+      <div class="note long${p.note.length?'':' tmp'}">${(p.note.length?p.note:[NOTE_DUMMY]).map(s=>`<p>${s}</p>`).join('')}</div>
+    </div>
+    ${p.tunes?`<ol class="tunes" style="list-style:none;padding-left:0;margin-bottom:0">${p.tunes.map(([t,c],i)=>`<li style="--y:${Y[i]}px"><span>${ks(t.split('|'))}</span><small>${c}</small></li>`).join('')}</ol>`:''}
+  </article>`);
+  document.getElementById('pieces').append(el);
+  el.querySelector('.ring').dataset.on=p.on.join();flip=!flip;
+});
+document.getElementById('cover').dataset.on=seq(0,21).join();
+
+PART.forEach(([l])=>{
+  const s=$(`<div class="part"><h3>${l}</h3><ul class="cards"></ul></div>`);
+  PLAYERS.filter(p=>p.part===l).forEach(p=>s.lastChild.append($(`<li class="card">
+    ${p.photo?`<img class="ph" src="${p.photo}" alt="${p.name}" width="400" height="500" loading="lazy">`:'<div class="ph tmp"><span class="k">プロフィール</span><span class="k">写真</span></div>'}
+    <h4>${p.name}</h4>
+    <p class="long${p.bio?'':' tmp'}">${p.bio||DUMMY}</p></li>`)));
+  document.getElementById('cast').append(s);
+});
+
+/* ---------- 楽器の輪：演奏する楽器だけが順に灯る ---------- */
+const ATLAS=[[851,781,241,379,363,898],[716,1271,315,345,226,827],[300,1642,393,295,116,747],[424,2196,421,184,60,667],[0,2196,422,185,58,483],[1075,1642,391,282,117,293],[1033,1271,325,326,230,169],[443,1271,271,346,350,81],[1253,781,192,372,492,27],[1094,781,157,373,647,12],[0,1271,187,369,768,30],[189,1271,252,348,839,83],[0,1642,298,319,908,170],[695,1642,378,294,995,239],[0,1963,434,231,1011,414],[875,1963,436,204,1040,609],[436,1963,437,228,1016,778],[346,781,503,481,968,873],[0,781,344,488,886,1019],[744,0,279,561,669,1015],[1025,0,278,519,427,1021],[0,0,742,779,392,296],[0,2383,677,705,422,326],[679,2383,445,836,548,315]];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, DPR=Math.min(2,devicePixelRatio||1);
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+Promise.all([load('images/dim.webp?v=3'),load('images/lit.webp?v=4')]).then(([dim,lit])=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target._go()}}),{threshold:.35});
+  document.querySelectorAll('.ring').forEach(el=>{
+    const cv=document.createElement('canvas'),cx=cv.getContext('2d'),on=el.dataset.on.split(',').map(Number),hero=el.id==='cover';
+    el.append(cv);let t=0,started=false;
+    const order=on.filter(i=>i<21), gap=hero?70:Math.min(170,1300/order.length), dur=520, logoAt=order.length*gap;
+    const total=logoAt+1100;
+    function draw(){
+      const w=el.clientWidth*DPR|0,h=el.clientHeight*DPR|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+      cx.setTransform(w/1502,0,0,h/1588,0,0);cx.globalAlpha=1;cx.clearRect(0,0,1502,1588);cx.drawImage(dim,0,0,1502,1588);
+      const put=(i,a)=>{if(a<=0)return;const[x,y,sw,sh,dx,dy]=ATLAS[i];cx.globalAlpha=a;cx.drawImage(lit,x,y,sw,sh,dx,dy,sw,sh)};
+      const ease=u=>{u=Math.max(0,Math.min(1,u));return 1-(1-u)**3};
+      const la=ease((t-logoAt)/1000);if(on.includes(21))put(21,la);
+      order.forEach((i,n)=>put(i,ease((t-n*gap)/dur)));
+      if(on.includes(22)){put(23,1);put(22,la)}   // 23 = 灯さないコントラバス
+    }
+    el._go=()=>{started=true;if(reduce){t=total;return draw()}
+      const t0=performance.now();(function f(now){t=now-t0;draw();if(t<total)requestAnimationFrame(f)})(t0)};
+    draw();io.observe(el);new ResizeObserver(()=>draw()).observe(el);
+  });
+});
+
+/* ---------- 紹介文：一文ずつ浮かび上がる ---------- */
+if(!reduce){const a=document.querySelector('.about');a.classList.add('film');
+  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){a.classList.add('on');io.disconnect()}},{threshold:.25}).observe(a)}
+
+/* ---------- 五本の弦：触れると震える ---------- */
+document.querySelectorAll('.strings').forEach(cv=>{
+  const cx=cv.getContext('2d'),N=5,S=Array.from({length:N},()=>({a:0,x:.5,t:0}));let W,H,run=false,last=0,seen=false,py=null;
+  const yOf=i=>H*(.2+.15*i);
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
+  function draw(){
+    cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+    const g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(179,161,132,0)');g.addColorStop(.18,'rgba(179,161,132,.75)');g.addColorStop(.5,'rgba(243,227,196,1)');g.addColorStop(.82,'rgba(179,161,132,.75)');g.addColorStop(1,'rgba(179,161,132,0)');
+    cx.strokeStyle=g;
+    S.forEach((s,i)=>{const y=yOf(i),d=s.a*Math.sin(s.t*(46-i*5));cx.lineWidth=1+i*.35;cx.beginPath();cx.moveTo(0,y);
+      if(Math.abs(d)<.05)cx.lineTo(W,y);else for(let k=1;k<=60;k++){const u=k/60;cx.lineTo(W*u,y+d*(Math.sin(Math.PI*u)+.45*Math.sin(2*Math.PI*u)*(1-2*s.x)+.2*Math.sin(3*Math.PI*u)*Math.cos(s.t*21)))}
+      cx.stroke()});
+  }
+  function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;let live=false;
+    S.forEach(s=>{s.t+=dt;s.a*=Math.exp(-dt*1.9);if(s.a>.08)live=true;else s.a=0});draw();
+    if(live)requestAnimationFrame(loop);else run=false}
+  function pluck(i,x,a){if(reduce)return;S[i].a=a;S[i].x=x;S[i].t=0;if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
+  cv.addEventListener('pointermove',e=>{const y=e.offsetY;if(py!==null)for(let i=0;i<N;i++){const l=yOf(i);if((py-l)*(y-l)<=0&&py!==y)pluck(i,e.offsetX/W,9)}py=y});
+  cv.addEventListener('pointerleave',()=>py=null);
+  cv.addEventListener('pointerdown',e=>{let b=0;for(let i=1;i<N;i++)if(Math.abs(yOf(i)-e.offsetY)<Math.abs(yOf(b)-e.offsetY))b=i;pluck(b,e.offsetX/W,11)});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;for(let i=0;i<N;i++)setTimeout(()=>pluck(i,.3,8),i*130)}if(!e.isIntersecting)seen=false}),{threshold:.8}).observe(cv);
+  new ResizeObserver(size).observe(cv);size();
+});
+</script>
+</body>
+</html>
